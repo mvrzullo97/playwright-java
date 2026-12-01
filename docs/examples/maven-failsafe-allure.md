@@ -1,107 +1,60 @@
-# Maven: failsafe + Allure
+# Maven: failsafe + Allure + cross-browser
 
-All tests are integration tests (`*IT`). They are run by `maven-failsafe-plugin` in `integration-test`. The Allure report is generated in `post-integration-test`, before `verify` fails the build on test failures.
+`pom.xml` is the source of truth. This page explains the parts that aren't obvious.
 
-## pom.xml (relevant parts)
+## Phases
 
-```xml
-<properties>
-    <maven.compiler.release>21</maven.compiler.release>
-    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <playwright.version>1.63.0</playwright.version>
-    <allure.version>2.29.1</allure.version>
-    <aspectj.version>1.9.24</aspectj.version>
-</properties>
-
-<dependencyManagement>
-    <dependencies>
-        <dependency>
-            <groupId>org.junit</groupId>
-            <artifactId>junit-bom</artifactId>
-            <version>${junit.version}</version>
-            <type>pom</type>
-            <scope>import</scope>
-        </dependency>
-        <dependency>
-            <groupId>io.qameta.allure</groupId>
-            <artifactId>allure-bom</artifactId>
-            <version>${allure.version}</version>
-            <type>pom</type>
-            <scope>import</scope>
-        </dependency>
-    </dependencies>
-</dependencyManagement>
-
-<dependencies>
-    <!-- playwright, junit-jupiter, junit-platform-suite, cucumber-*, assertj-core: unchanged, all <scope>test</scope> -->
-    <dependency>
-        <groupId>io.qameta.allure</groupId>
-        <artifactId>allure-junit5</artifactId>
-        <scope>test</scope>
-    </dependency>
-    <dependency>
-        <groupId>io.qameta.allure</groupId>
-        <artifactId>allure-cucumber7-jvm</artifactId>
-        <scope>test</scope>
-    </dependency>
-    <!-- Declared so it is downloaded; used as -javaagent below to weave @Step -->
-    <dependency>
-        <groupId>org.aspectj</groupId>
-        <artifactId>aspectjweaver</artifactId>
-        <version>${aspectj.version}</version>
-        <scope>test</scope>
-    </dependency>
-</dependencies>
-
-<build>
-    <plugins>
-        <plugin>
-            <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-failsafe-plugin</artifactId>
-            <version>3.5.6</version>
-            <configuration>
-                <argLine>
-                    -javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"
-                </argLine>
-                <systemPropertyVariables>
-                    <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
-                </systemPropertyVariables>
-            </configuration>
-            <executions>
-                <execution>
-                    <goals>
-                        <goal>integration-test</goal>
-                        <goal>verify</goal>
-                    </goals>
-                </execution>
-            </executions>
-        </plugin>
-
-        <plugin>
-            <groupId>io.qameta.allure</groupId>
-            <artifactId>allure-maven</artifactId>
-            <version>2.15.2</version>
-            <configuration>
-                <reportVersion>2.32.0</reportVersion>
-                <resultsDirectory>allure-results</resultsDirectory>
-            </configuration>
-            <executions>
-                <execution>
-                    <id>allure-report</id>
-                    <phase>post-integration-test</phase>
-                    <goals>
-                        <goal>report</goal>
-                    </goals>
-                </execution>
-            </executions>
-        </plugin>
-    </plugins>
-</build>
+```
+integration-test       failsafe runs RunCucumberIT (default execution: -Dbrowser, chromium by default)
+                       + firefox / webkit executions when -Pcross-browser is active
+post-integration-test  allure:report  ->  target/site/allure-maven-plugin/index.html
+verify                 failsafe:verify fails the build if any execution had failures
 ```
 
-## Notes
+**Why `post-integration-test`:** `failsafe:integration-test` never fails the build; only `verify` does. Generating the report in between means a red run still produces a report.
 
-- **Why `post-integration-test`:** failsafe's `integration-test` goal never fails the build. Only `verify` does. Binding `allure:report` between them means a red run still produces a report.
-- The report ends up in `target/site/allure-maven-plugin/index.html`. Use `mvn allure:serve` to view it locally with a web server.
-- Without the AspectJ agent, `@Step` and `@Attachment` annotations are silently ignored.
-- Allure categories and environment info: put `categories.json` and `environment.properties` in `src/test/resources/allure/` and copy them into `allure-results` (e.g. with `maven-resources-plugin` in `pre-integration-test`).
+## AspectJ agent (required for `@Step`)
+
+```xml
+<argLine>
+    -javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"
+</argLine>
+```
+
+`aspectjweaver` is also declared as a test dependency, so the jar is in the local repository before failsafe forks. Without the agent, `@Step` and `@Attachment` are silently ignored.
+
+## Allure
+
+- `allure-cucumber8-jvm` is registered as a Cucumber plugin in `RunCucumberIT`: `io.qameta.allure.cucumber8jvm.AllureCucumber8Jvm`.
+- Results go to `target/allure-results` (the `allure.results.directory` system property set by failsafe).
+- `allure-maven` 3.x renders with **Allure 3**. It downloads Node.js and Allure into `.allure/` (git-ignored) on first use. History is kept in `.allure/history/`.
+
+## Cross-browser profile
+
+Each extra browser is its own failsafe execution, with its own `reportsDirectory` and `summaryFile` so the executions don't overwrite each other. A separate `verify` execution checks those summaries:
+
+```xml
+<execution>
+    <id>firefox</id>
+    <goals><goal>integration-test</goal></goals>
+    <configuration>
+        <reportsDirectory>${project.build.directory}/failsafe-reports-firefox</reportsDirectory>
+        <summaryFile>${project.build.directory}/failsafe-reports-firefox/failsafe-summary.xml</summaryFile>
+        <systemPropertyVariables><browser>firefox</browser></systemPropertyVariables>
+    </configuration>
+</execution>
+```
+
+All browsers write to the same `allure-results`. One report shows every browser, told apart by the `browser` parameter.
+
+## Parallelism (`src/test/resources/junit-platform.properties`)
+
+```properties
+cucumber.filter.tags=not @wip
+cucumber.execution.parallel.enabled=true
+cucumber.execution.parallel.config.strategy=fixed
+cucumber.execution.parallel.config.fixed.parallelism=4
+cucumber.execution.parallel.config.fixed.max-pool-size=4
+```
+
+Keep these in the properties file, not in `@ConfigurationParameter`. Properties have the lowest precedence, so `-Dcucumber.filter.tags=...` can still override them.

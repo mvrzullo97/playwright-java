@@ -1,161 +1,102 @@
-# Three-layer architecture: test → workflow → page/component
+# Three-layer architecture: step → workflow → page/component
 
-The example below is one vertical slice, "a guest adds a product to the cart". Dependencies only point downward.
+One vertical slice from the real code: "an invalid email is rejected by the contact form". Dependencies only point downward.
 
-## Domain model: records
+## Domain model: immutable records with factories and withers
 
 ```java
-package com.practicesoftwaretesting.domain;
+public record ContactMessage(String firstName, String lastName, String email, String subject, String message,
+                             Optional<Attachment> attachment) {
 
-public record Product(String name, BigDecimal price) {}
-
-public record Address(String street, String city, String state, String country, String postalCode) {
-    public static Address sample() {
-        return new Address("Via Roma 1", "Milano", "MI", "IT", "20100");
-    }
-}
-
-public record Customer(String firstName, String lastName, String email, String password, Address address) {
-    public static Customer random() {
-        return new Customer("Test", "Customer", "test-" + UUID.randomUUID() + "@example.com",
-                "Sup3r$ecret!" + UUID.randomUUID().toString().substring(0, 6), Address.sample());
+    public static ContactMessage valid() {
+        return new ContactMessage("John", "Doe", "john.doe@example.com", "Customer service",
+                "Hello, I would like more information about the availability of your tools.", Optional.empty());
     }
 
-    public String fullName() {
-        return firstName + " " + lastName;
+    public ContactMessage withEmail(String email) {
+        return new ContactMessage(firstName, lastName, email, subject, message, attachment);
     }
 }
 ```
 
-## Component objects: reusable UI pieces, scoped to a root
+## Component object: a reusable UI piece, scoped to its root
 
 ```java
-package com.practicesoftwaretesting.components;
-
-public class NavBar {
+/** Password field with the "eye" button. Reused by login and registration. */
+public class PasswordInput {
     private final Locator root;
 
-    public NavBar(Page page) {
-        this.root = page.getByRole(AriaRole.NAVIGATION);
+    public PasswordInput(Page page) {
+        // why: the eye button has no accessible name, so it can only be scoped through its Angular host element
+        this.root = page.locator("app-password-input");
     }
 
-    public Locator cartQuantity() { return root.getByTestId("cart-quantity"); }
-    public Locator userMenu()     { return root.getByTestId("nav-menu"); }
-
-    public void openCart() {
-        root.getByTestId("nav-cart").click();
-    }
-}
-
-public class ProductCard {
-    private final Locator root;
-
-    public ProductCard(Locator root) {
-        this.root = root;
-    }
-
-    public Product toProduct() {
-        var name = root.getByRole(AriaRole.HEADING).innerText().strip();
-        var price = root.getByTestId("product-price").innerText().replace("$", "").strip();
-        return new Product(name, new BigDecimal(price));
-    }
-
-    public ProductPage open() {
-        root.click();
-        return new ProductPage(root.page());
-    }
+    public Locator field()          { return root.getByLabel("Password"); }
+    public void fill(String pw)     { field().fill(pw); }
+    public void toggleVisibility()  { root.getByRole(AriaRole.BUTTON).click(); }
 }
 ```
 
-## Page objects: one page, its locators and actions, no assertions
+`FieldErrors` (validation messages: `data-test="<field>-error"`) and `NavBar` follow the same pattern.
+
+## Page object: one page, its locators and actions, no assertions
 
 ```java
-package com.practicesoftwaretesting.pages;
-
-public class HomePage {
+public class ContactPage {
     private final Page page;
 
-    public HomePage(Page page) {
-        this.page = page;
-    }
+    public ContactPage open() { page.navigate("/contact"); return this; }
 
-    public HomePage open() {
-        page.navigate("/");
+    public ContactPage fill(ContactMessage message) {
+        page.getByLabel("First name").fill(message.firstName());
+        page.getByLabel("Last name").fill(message.lastName());
+        page.getByLabel("Email address").fill(message.email());
+        subject().selectOption(new SelectOption().setLabel(message.subject()));
+        page.getByLabel("Message").fill(message.message());
+        message.attachment().ifPresent(this::attach);
         return this;
     }
 
-    public NavBar navBar() {
-        return new NavBar(page);
-    }
-
-    public ProductCard productNamed(String name) {
-        var heading = page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName(name));
-        return new ProductCard(page.getByRole(AriaRole.LINK).filter(new Locator.FilterOptions().setHas(heading)));
-    }
-}
-
-public class ProductPage {
-    private final Page page;
-
-    public ProductPage(Page page) {
-        this.page = page;
-    }
-
-    public ProductPage addToCart() {
-        page.waitForResponse(
-                r -> r.url().contains("/carts") && r.ok(),
-                () -> page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Add to cart")).click());
+    public ContactPage submit() {
+        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Send")).click();
         return this;
     }
+
+    public Locator confirmation() { return page.getByText("Thanks for your message! We will contact you shortly."); }
+    public FieldErrors errors()   { return new FieldErrors(page); }
 }
 ```
 
-## Workflow: a business action that composes pages, no locators, no assertions
+## Workflow: a business action, no locators, no assertions
 
 ```java
-package com.practicesoftwaretesting.workflows;
-
-public class CartWorkflow {
+public class ContactWorkflow {
     private final Page page;
 
-    public CartWorkflow(Page page) {
-        this.page = page;
-    }
-
-    @Step("Add \"{0}\" to the cart")
-    public Product addToCart(String productName) {
-        var card = new HomePage(page).open().productNamed(productName);
-        var product = card.toProduct();
-        card.open().addToCart();
-        return product;
+    @Step("Send a contact message")
+    public ContactPage send(ContactMessage message) {
+        return new ContactPage(page).fill(message).submit();
     }
 }
 ```
 
-## Test: intent plus assertions only
+## Step definition: build data, call one workflow, or assert
 
 ```java
-package com.practicesoftwaretesting.tests;
+@When("I send a contact message with the email {string}")
+public void sendWithEmail(String email) {
+    new ContactWorkflow(ctx.page()).send(ContactMessage.valid().withEmail(email));
+}
 
-import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
-import static org.assertj.core.api.BDDAssertions.then;
-
-@UsePlaywright(PlaywrightConfig.class)
-class CartIT implements TakesFinalScreenshot {
-
-    @Test
-    void guestCanAddAProductToTheCart(Page page) {
-        var added = new CartWorkflow(page).addToCart("Combination Pliers");
-
-        assertThat(new NavBar(page).cartQuantity()).hasText("1");
-        then(added.name()).isEqualTo("Combination Pliers");
-    }
+@Then("I should see the {string} error {string}")          // CommonSteps, shared by all forms
+public void shouldSeeError(String field, String message) {
+    assertThat(new FieldErrors(ctx.page()).of(field)).hasText(message);
 }
 ```
 
 ## Checklist when adding code
 
-- Is there a locator in a test or step? Move it into a page or component.
-- Does a page reach into another page's elements? Extract a component.
-- Does a test chain more than ~3 page calls? Extract a workflow method.
-- Is there an assertion inside a page or workflow? Return a `Locator`/record instead, and assert in the test.
+- Is there a locator in a step? Move it into a page or component.
+- Is the same UI piece used on two pages? Extract a component.
+- Does a step chain more than ~2 page calls? Extract a workflow method.
+- Is there an assertion in a page or workflow? Return a `Locator` or record instead, and assert in the `Then` step.

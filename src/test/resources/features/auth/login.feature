@@ -1,3 +1,4 @@
+@regression
 Feature: Login
   As a customer of the Practice Software Testing shop
   I want to log in with my email and password
@@ -9,7 +10,7 @@ Feature: Login
   # ---------- validation ----------
 
   Scenario: Submitting an empty form shows "required" errors for email and password
-    When I submit the login form
+    When I submit the login form without credentials
     Then I should see the "email" error "Email is required"
     And I should see the "password" error "Password is required"
 
@@ -20,15 +21,15 @@ Feature: Login
     And I should still be on the login page
 
     Examples:
-      | case                 | email                            | password        | field    | error                     |
-      | invalid email format | not-an-email                     | Pw-Test-8472!xQ | email    | Email format is invalid   |
+      | case                 | email                            | password        | field    | error                      |
+      | invalid email format | not-an-email                     | Pw-Test-8472!xQ | email    | Email format is invalid    |
       | too-short password   | someone@example.com              | ab              | password | Password length is invalid |
-      | unknown credentials  | nobody.loginformtest@example.com | WrongPassword1! | login    | Invalid email or password |
+      | unknown credentials  | nobody.loginformtest@example.com | WrongPassword1! | login    | Invalid email or password  |
 
   # ---------- behaviour ----------
 
   Scenario: The eye button toggles password visibility
-    When I enter "secret123" in the "password" field
+    When I type the password "secret123"
     Then the password should be hidden
     When I toggle the password visibility
     Then the password should be visible
@@ -37,6 +38,7 @@ Feature: Login
 
   # A fresh user is registered via the API, because the shared demo accounts
   # (e.g. customer@practicesoftwaretesting.com) can be locked by other people's failed attempts
+  @smoke
   Scenario: A registered customer logs in and lands on "My account"
     Given I am a registered customer
     When I log in with my credentials
