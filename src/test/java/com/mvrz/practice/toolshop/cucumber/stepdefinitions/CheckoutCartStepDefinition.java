@@ -2,6 +2,7 @@ package com.mvrz.practice.toolshop.cucumber.stepdefinitions;
 
 import com.mvrz.practice.toolshop.catalog.pageobjects.*;
 import io.cucumber.java.Before;
+import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;

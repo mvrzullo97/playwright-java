@@ -39,6 +39,11 @@ public class NavigationBar {
 
     public String getActualPage() {return page.url();}
 
+    public void goToAccountPage() {
+        page.getByTestId("nav-menu").click();
+        page.getByTestId("nav-my-account").click();
+    }
+
 }
 
 

@@ -81,7 +81,7 @@ public class CustomerForm {
                 "src/test/resources/data/valid-credentials/credentials.txt");
         try {
             Files.createDirectories(FILE_PATH.getParent());
-            String content = String.format("EMAIL: %s%nPWD: %s%n%n", mail, pwd);
+            String content = String.format("%s%n %s%n", mail, pwd);
             Files.writeString(FILE_PATH, content, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
         } catch (IOException e) {
             throw new RuntimeException(e);

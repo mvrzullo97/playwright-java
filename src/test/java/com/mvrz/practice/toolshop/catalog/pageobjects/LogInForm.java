@@ -7,7 +7,9 @@ public class LogInForm {
 
     private final Page page;
 
-    public LogInForm(Page page) {this.page = page;}
+    public LogInForm(Page page) {
+        this.page = page;
+    }
 
     public void insertCredentials(String email, String password) {
         page.getByLabel("Email address *").fill(email);

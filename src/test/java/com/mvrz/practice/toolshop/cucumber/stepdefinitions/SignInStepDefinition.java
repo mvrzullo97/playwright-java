@@ -1,5 +1,6 @@
 package com.mvrz.practice.toolshop.cucumber.stepdefinitions;
 
+import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import com.mvrz.practice.toolshop.catalog.pageobjects.*;
 import com.mvrz.practice.toolshop.catalog.pageobjects.CustomerForm;
 import io.cucumber.java.Before;
@@ -46,8 +47,9 @@ public class SignInStepDefinition {
         navigationBar.openHomePage();
         navigationBar.goToLogInPage();
         navigationBar.goToRegistrationPage();
-        String email = generateRandomString(5) +"ABC@gmail.com";
-        String password = generateRandomString(5) + "ABC@12345";
+        String email = generateRandomString(5) +"A@gmail.com";
+        //String password = generateRandomString(5) + "ABC@12345";
+        String password = "Alessiomarzullo@12345";
 
         customerForm.compileCustomerForm(
                 "Random",

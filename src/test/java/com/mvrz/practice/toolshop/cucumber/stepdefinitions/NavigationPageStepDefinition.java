@@ -1,5 +1,6 @@
 package com.mvrz.practice.toolshop.cucumber.stepdefinitions;
 
+import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import com.mvrz.practice.toolshop.catalog.pageobjects.NavigationBar;
 import io.cucumber.java.Before;
 import io.cucumber.java.PendingException;
@@ -38,4 +39,8 @@ public class NavigationPageStepDefinition {
     public void heGoesToCartPage() {
         navigationBar.goToCart();
     }
+
+    @And("he goes to Account Page")
+    public void heGoesToProfilePage() {navigationBar.goToAccountPage();}
+
 }
