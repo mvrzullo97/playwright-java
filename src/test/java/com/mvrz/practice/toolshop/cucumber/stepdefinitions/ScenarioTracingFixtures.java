@@ -25,19 +25,28 @@ public class ScenarioTracingFixtures {
 
     @After
     public void recordTraces(Scenario scenario) throws IOException {
-        String traceName = scenario.getName()
-                .replace(" ", "-")
-                .toLowerCase();
+        String traceName = toSafeFileName(scenario.getName()) + "-line" + scenario.getLine();
+
         BrowserContext context = PlaywrightCucumberFixtures.getBrowserContext();
-        String featureName = scenario.getUri().toString()
-                .substring(scenario.getUri().toString().lastIndexOf('/') + 1)
-                .replace(".feature", "");
-        Path traceDirectory = Paths.get("target/traces/cucumber-traces/" + featureName);
+
+        String uri = scenario.getUri().toString();
+        String featureName = toSafeFileName(
+                uri.substring(uri.lastIndexOf('/') + 1).replace(".feature", ""));
+
+        Path traceDirectory = Paths.get("target", "traces", "cucumber-traces", featureName);
         Files.createDirectories(traceDirectory);
+
         context.tracing().stop(
                 new Tracing.StopOptions()
                         .setPath(traceDirectory.resolve("trace-" + traceName + ".zip"))
         );
+    }
+
+    private static String toSafeFileName(String name) {
+        String safe = name.toLowerCase()
+                .replaceAll("[^a-z0-9]+", "-")   // virgolette, :, ?, spazi, ecc. → "-"
+                .replaceAll("(^-|-$)", "");      // niente "-" iniziali/finali
+        return safe.length() > 100 ? safe.substring(0, 100) : safe;
     }
 
 

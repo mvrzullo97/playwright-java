@@ -39,6 +39,8 @@ Feature: Product Catalog
         | Name (Z - A) | Wood Saw          |
         | Price (High - Low) | Drawer Tool Cabinet |
         | Price (Low - High) | Washers             |
+        | CO₂ Rating (A - E) | Wood Saw            |
+        | CO₂ Rating (E - A) | Cordless Drill 12V  |
 
   Rule: Customer should be able to clear the research
     Example: The one where Alessio searches for a wrench and then he clears the research
@@ -56,3 +58,76 @@ Feature: Product Catalog
         |Wooden Workbench      |
         |Workbench with Drawers|
 
+  Rule: Customer should be able to filter by brand
+    Example: The one where Alessio only wants MightyCraft Hardware products
+      When he filters by brand "MightyCraft Hardware"
+      Then the products displayed should be:
+        | Claw Hammer        |
+        | Bolt Cutters       |
+        | Long Nose Pliers   |
+        | Slip Joint Pliers  |
+        | Chisels Set        |
+        | Belt Sander        |
+        | Cordless Drill 12V |
+        | Drawer Tool Cabinet|
+        | Screws             |
+
+    Example: The one where Alessio combines a category and a brand
+      When he filters by "Hammer"
+      And he filters by brand "MightyCraft Hardware"
+      Then the products displayed should be:
+        | Claw Hammer |
+
+  Rule: Selecting a parent category should select all its sub-categories
+    Example: The one where Alessio selects Power Tools
+      When he filters by category "Power Tools"
+      Then the following sub-categories should be selected:
+        | Grinder |
+        | Sander  |
+        | Saw     |
+        | Drill   |
+      And the products displayed should be:
+        | Sheet Sander       |
+        | Belt Sander        |
+        | Circular Saw       |
+        | Cordless Drill 24V |
+        | Cordless Drill 12V |
+
+  Rule: Customer should be able to see only eco-friendly products
+    Example: The one where Alessio enables the eco-friendly filter
+      When he enables the eco-friendly filter
+      Then the products displayed should be:
+        | Wood Saw                     |
+        | Safety Goggles               |
+        | Safety Helmet Face Shield    |
+        | Protective Gloves            |
+        | Super-thin Protection Gloves |
+        | Construction Helmet          |
+        | Ear Protection               |
+        | Drawer Tool Cabinet          |
+        | Tool Cabinet                 |
+
+  Rule: Customer should be able to combine search and sort
+    Example: The one where Alessio searches for hammers and sorts them by price
+      When he searches for "hammer"
+      And he sorts by "Price (Low - High)"
+      Then every product displayed should contain "Hammer" in its name
+      And the first product displayed should be "Thor Hammer"
+
+  Rule: Customer should be able to navigate the catalog pages
+    Example: The one where Alessio goes to the second page
+      When he switches to page "2"
+      Then the page "2" should be the active page
+      And the first product displayed should be "Sledgehammer"
+
+  Rule: Customer should be able to open a category from the navigation bar
+    Scenario Outline: Alessio opens the "<Category>" category from the menu
+      When he opens the category "<Category>" from the navigation bar
+      Then the page URL should end with "<Path>"
+      Examples:
+        | Category      | Path                    |
+        | Hand Tools    | /category/hand-tools    |
+        | Power Tools   | /category/power-tools   |
+        | Other         | /category/other         |
+        | Special Tools | /category/special-tools |
+        | Rentals       | /rentals                |

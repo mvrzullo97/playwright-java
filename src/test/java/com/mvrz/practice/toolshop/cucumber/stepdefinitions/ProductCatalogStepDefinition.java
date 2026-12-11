@@ -103,4 +103,38 @@ public class ProductCatalogStepDefinition {
     public void onlyTheProductsThatRespectTheRangeShouldBeDisplayed(List<String> products) {
         Assertions.assertThat(productList.getProductNames()).isEqualTo((products));
     }
+
+    @When("he filters by brand {string}")
+    public void heFiltersByBrand(String brandName) {
+        searchComponent.filterByBrand(brandName);
+    }
+
+    @Then("the products displayed should be:")
+    public void theProductsDisplayedShouldBe(List<String> expectedProducts) {
+        List<String> matchingResults = productList.getProductNames();
+        Assertions.assertThat(matchingResults).isEqualTo(expectedProducts);
+    }
+
+    @Then("the following sub-categories should be selected:")
+    public void theFollowingSubCategoriesShouldBeSelected(List<String> subCategories) {
+        searchComponent.checkSelectedOptions(subCategories);
+    }
+
+    @When("he filters by category {string}")
+    public void heFiltersByCategory(String categoryName) {searchComponent.filterByCategory(categoryName);}
+
+    @When("he enables the eco-friendly filter")
+    public void heEnablesTheEcoFriendlyFilter() {
+        searchComponent.filterByEcoFriendly();
+    }
+
+    @Then("every product displayed should contain {string} in its name")
+    public void everyProductDisplayedShouldContainInItsName(String name) {
+        productList.checkNameOccurrence(name);
+    }
+
+    @Then("the page {string} should be the active page")
+    public void thePageShouldBeTheActivePage(String expectedActivePage) {
+        productList.checkActivePage(expectedActivePage);
+    }
 }

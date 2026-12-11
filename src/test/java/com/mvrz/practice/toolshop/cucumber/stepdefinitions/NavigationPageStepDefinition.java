@@ -6,6 +6,8 @@ import io.cucumber.java.Before;
 import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 
 public class NavigationPageStepDefinition {
     NavigationBar navigationBar;
@@ -43,4 +45,13 @@ public class NavigationPageStepDefinition {
     @And("he goes to Account Page")
     public void heGoesToProfilePage() {navigationBar.goToAccountPage();}
 
+    @When("he opens the category {string} from the navigation bar")
+    public void heOpensTheCategoryFromTheNavigationBar(String categoryName) {
+        navigationBar.goToCategory(categoryName);
+    }
+
+    @Then("the page URL should end with {string}")
+    public void thePageURLShouldEndWith(String relativePath) {
+       navigationBar.checkRelativePath(relativePath);
+    }
 }

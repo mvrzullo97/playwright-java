@@ -3,8 +3,13 @@ package com.mvrz.practice.toolshop.catalog.pageobjects;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.mvrz.practice.toolshop.domain.ProductSummary;
+import org.assertj.core.api.Assertions;
+import org.junit.Assert;
 
 import java.util.List;
+import java.util.Objects;
+
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 public class ProductList {
     private final Page page;
@@ -36,5 +41,19 @@ public class ProductList {
                     return new ProductSummary(productName, productPrice);
                 }).toList();
 
+    }
+
+    public void checkNameOccurrence(String name) {
+        List<String> productNames = getProductNames();
+            Assertions.assertThat(productNames).contains(name);
+    }
+
+    public void checkActivePage(String expectedActivePage) {
+        page.waitForResponse(response -> response.url().endsWith("/products")
+        && Objects.equals(response.request().method(), "QUERY")
+        && response.status() == 200, () -> {
+            assertThat(page.locator(".page-item.active .page-link"))
+                    .hasText(expectedActivePage);
+        });
     }
 }

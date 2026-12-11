@@ -1,6 +1,9 @@
 package com.mvrz.practice.toolshop.catalog.pageobjects;
 
+import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.assertions.PlaywrightAssertions;
+import org.junit.jupiter.api.Assertions;
 
 public class NavigationBar {
 
@@ -44,6 +47,16 @@ public class NavigationBar {
         page.getByTestId("nav-my-account").click();
     }
 
+    public void goToCategory(String categoryName) {
+        page.getByTestId("nav-categories").click();
+        page.locator(".dropdown-item")
+                .getByText(categoryName, new Locator.GetByTextOptions().setExact(true))
+                .click();
+    }
+
+    public void checkRelativePath(String relativePath) {
+        Assertions.assertTrue(page.url().contains(relativePath));
+    }
 }
 
 

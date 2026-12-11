@@ -2,10 +2,14 @@ package com.mvrz.practice.toolshop.catalog.pageobjects;
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import com.microsoft.playwright.options.AriaRole;
 import org.assertj.core.api.Assertions;
 
+import java.util.List;
 import java.util.Objects;
+
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 public class SearchComponent {
     Page page;
@@ -85,4 +89,53 @@ public class SearchComponent {
                             .setExact(true)).press("ArrowRight");
         }
     }
+
+    public void filterByBrand(String brandName) {
+            Locator checkbox = page.locator("label")
+                    .filter(new Locator.FilterOptions().setHasText(brandName))
+                    .locator(".icheck");
+
+            String brandId = checkbox.getAttribute("value");
+
+            page.waitForResponse(
+                    response -> response.url().endsWith("/products")
+                            && response.request().method().equals("QUERY")
+                            && response.status() == 200
+                            && response.request().postData() != null
+                            && Objects.requireNonNull(response.request().postData()).contains("\"by_brand\":\"" + brandId),
+                    checkbox::check
+            );
+        }
+
+    public void filterByCategory(String categoryName) {
+        Locator checkbox = page.locator("label")
+                .filter(new Locator.FilterOptions().setHasText(categoryName))
+                .locator(".icheck");
+
+        page.waitForResponse(
+                response -> response.url().endsWith("/products")
+                        && response.request().method().equals("QUERY")
+                        && response.status() == 200
+                        && response.request().postData() != null
+                        && Objects.requireNonNull(response.request().postData()).contains("\"by_category\":\""), checkbox::check
+        );
+    }
+
+    public void checkSelectedOptions(List<String> subcategories) {
+            for (String subCategory : subcategories) {
+                assertThat(page.getByLabel(subCategory, new Page.GetByLabelOptions().setExact(true))).isChecked();
+            }
+    }
+
+    public void filterByEcoFriendly() {
+        page.waitForResponse(
+                response -> response.url().endsWith("/products")
+                        && response.request().method().equals("QUERY")
+                        && response.status() == 200
+                        && response.request().postData() != null
+                        && Objects.requireNonNull(response.request().postData()).contains("\"eco_friendly\":\""), () -> {
+                    page.getByLabel(" Show only eco-friendly products").check();
+        });
+    }
 }
+
