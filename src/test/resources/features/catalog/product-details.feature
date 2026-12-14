@@ -41,3 +41,43 @@ Feature: Product Details
     And he goes to Cart Page
     When he deletes the product form the cart
     Then the product "Combination Pliers" should not be displayed into the cart
+
+  Scenario: check the unit price of a product
+    When he searches for "pliers"
+    And he selects "Combination Pliers"
+    Then the unit price should be "14.15"
+
+  Scenario: check the specifications of a product
+    When he searches for "pliers"
+    And he selects "Combination Pliers"
+    Then the product specifications should be:
+      | specification   | value                 |
+      | Handle Material | Bi-component          |
+      | Length          | 200mm                 |
+      | Material        | Chrome Vanadium Steel |
+      | Warranty        | 2years                |
+      | Weight          | 340g                  |
+
+  Scenario: the product quantity cannot be decreased below 1
+    When he selects "Combination Pliers"
+    And he decreases the product quantity of 1
+    Then the product quantity should be 1
+
+  Scenario: increase and then decrease the quantity before adding to the cart
+    When he selects "Bolt Cutters"
+    And he increases the product quantity of 4
+    And he decreases the product quantity of 2
+    And he adds product to the cart
+    Then the cart icon should be displayed with quantity of 2
+
+  Scenario: add the same product to the cart twice
+    When he selects "Combination Pliers"
+    And he adds product to the cart
+    And he adds product to the cart
+    Then the cart icon should be displayed with quantity of 2
+
+  Scenario: a guest Customer cannot add a product to the favourite list
+    When he searches for "pliers"
+    And he selects "Combination Pliers"
+    And he tries to add the product to the Favourite List
+    Then the favourite error message "Unauthorized, can not add product to your favorite list." should be displayed

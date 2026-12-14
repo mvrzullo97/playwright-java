@@ -3,7 +3,8 @@ package com.mvrz.practice.toolshop.catalog.pageobjects;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.assertions.PlaywrightAssertions;
-import org.junit.jupiter.api.Assertions;
+
+import java.util.regex.Pattern;
 
 public class NavigationBar {
 
@@ -55,7 +56,20 @@ public class NavigationBar {
     }
 
     public void checkRelativePath(String relativePath) {
-        Assertions.assertTrue(page.url().contains(relativePath));
+        PlaywrightAssertions.assertThat(page).hasURL(Pattern.compile(Pattern.quote(relativePath) + "$"));
+    }
+
+    public void checkUrl(String expectedUrl) {
+        PlaywrightAssertions.assertThat(page).hasURL(expectedUrl);
+    }
+
+    public void reloadPage() {
+        page.reload();
+    }
+
+    public void signOut() {
+        page.getByTestId("nav-menu").click();
+        page.getByTestId("nav-sign-out").click();
     }
 }
 

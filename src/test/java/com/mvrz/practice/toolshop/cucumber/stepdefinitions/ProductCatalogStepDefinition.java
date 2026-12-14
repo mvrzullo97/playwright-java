@@ -3,6 +3,7 @@ package com.mvrz.practice.toolshop.cucumber.stepdefinitions;
 import com.mvrz.practice.toolshop.catalog.pageobjects.NavigationBar;
 import com.mvrz.practice.toolshop.catalog.pageobjects.ProductList;
 import com.mvrz.practice.toolshop.catalog.pageobjects.SearchComponent;
+import com.mvrz.practice.toolshop.domain.ProductSpecifications;
 import com.mvrz.practice.toolshop.domain.ProductSummary;
 import io.cucumber.java.Before;
 import io.cucumber.java.DataTableType;
@@ -27,7 +28,17 @@ public class ProductCatalogStepDefinition {
         searchComponent = new SearchComponent(PlaywrightCucumberFixtures.getPage());
         productList = new ProductList(PlaywrightCucumberFixtures.getPage());
     }
+/*
+    @DataTableType
+    public ProductSummary productSummaryRow(Map<String, String> productData) {
+        return new ProductSummary(productData.get("Product"), productData.get("Price"));
+    }
 
+    @DataTableType
+    public ProductSpecifications productSpecificationsSummaryRow(Map<String, String> specificationsProduct) {
+        return new ProductSpecifications(specificationsProduct.get("specification"), specificationsProduct.get("value"));
+    }
+ */
     @When("he searches for {string}")
     public void heSearchesFor(String searchTerm) {
         searchComponent.searchBy(searchTerm);
@@ -39,10 +50,7 @@ public class ProductCatalogStepDefinition {
         Assertions.assertThat(matchingResults).contains(productName);
     }
 
-    @DataTableType
-    public ProductSummary productSummaryRow(Map<String, String> productData) {
-        return new ProductSummary(productData.get("Product"), productData.get("Price"));
-    };
+
 
     @Then("the following products should be displayed:")
     public void theFollowingProductsShouldBeDisplayed(List<ProductSummary> expectedProductSummaries) {

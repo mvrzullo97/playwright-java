@@ -1,12 +1,18 @@
 package com.mvrz.practice.toolshop.cucumber.stepdefinitions;
 
+import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import com.mvrz.practice.toolshop.catalog.pageobjects.*;
+import com.mvrz.practice.toolshop.domain.ProductSpecifications;
 import io.cucumber.java.Before;
 import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.junit.jupiter.api.Assertions;
+
+import java.util.List;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 public class ProductDetailsStepDefinition {
     SearchComponent searchComponent;
@@ -48,7 +54,7 @@ public class ProductDetailsStepDefinition {
 
     @And("he increases the product quantity of {int}")
     public void heIncreasesTheProductQuantityOf(int quantity) {
-        productDetails.selectQuantity(quantity);
+        productDetails.increaseQuantity(quantity);
     }
 
     @And("he adds product to the cart")
@@ -87,5 +93,36 @@ public class ProductDetailsStepDefinition {
     @Then("the product {string} should not be displayed into the cart")
     public void theProductShouldNotBeDisplayedIntoTheCart(String productName) {
         Assertions.assertFalse(productDetails.productIsPresentInTheCart(productName));
+    }
+
+    @Then("the unit price should be {string}")
+    public void theUnitPriceShouldBe(String expectedPrice) {
+        productDetails.checkProductPrice(expectedPrice);
+    }
+
+    @Then("the product specifications should be:")
+    public void theProductSpecificationsShouldBe(List<ProductSpecifications> expectedSpecifications) {
+        productDetails.checkSpecifications(expectedSpecifications);
+    }
+
+    @And("he decreases the product quantity of {int}")
+    public void heDecreasesTheProductQuantityOf(int quantity) {
+        productDetails.decreaseQuantity(quantity);
+    }
+
+    @Then("the product quantity should be {int}")
+    public void theProductQuantityShouldBe(int expectedQuantity) {
+        assertThat(productDetails.getProductQuantity()).isEqualTo(expectedQuantity);
+    }
+
+    @And("he tries to add the product to the Favourite List")
+    public void heTriesToAddTheProductToTheFavouriteList() {
+        productDetails.clickAddFavouriteList();
+    }
+
+    @Then("the favourite error message {string} should be displayed")
+    public void theFavouriteErrorMessageShouldBeDisplayed(String expectedErrorMessage) {
+        String actualErrorMessage = productDetails.getErrorMessage();
+        assertThat(actualErrorMessage).isEqualTo(expectedErrorMessage);
     }
 }

@@ -100,7 +100,7 @@ public class SignInStepDefinition {
         logInForm.deleteField(deletedField);
     }
 
-    @Then("the account page should be displayed")
+    @Then("the Account Page should be displayed")
     public void theAccountPageShouldBeDisplayed() {
         logInForm.checkLoginSuccessfully();
     }
@@ -134,7 +134,11 @@ public class SignInStepDefinition {
 
     @Then("the Login Page should be displayed")
     public void theLoginPageShouldBeDisplayed() {
-        Assertions.assertThat(navigationBar.getActualPage())
-                .isEqualTo("https://practicesoftwaretesting.com/auth/login");
+        navigationBar.checkUrl("https://practicesoftwaretesting.com/auth/login");
+    }
+
+    @When("he signs out")
+    public void heSignsOut() {
+        navigationBar.signOut();
     }
 }

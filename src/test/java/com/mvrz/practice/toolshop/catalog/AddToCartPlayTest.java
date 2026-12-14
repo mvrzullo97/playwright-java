@@ -58,7 +58,7 @@ public class AddToCartPlayTest {
     public void whenCheckingOutItemInCart(Page page) {
         searchComponent.searchBy("Hammer");
         productList.selectProductFromList("Claw Hammer");
-        productDetails.selectQuantity(3);
+        productDetails.increaseQuantity(3);
         productDetails.addProductInCart();
 
         var actQuantity = page.getByTestId("cart-quantity").textContent();

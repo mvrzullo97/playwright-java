@@ -79,21 +79,59 @@ public class ProfilePage {
     }
 
     public void submitUpdate() {
-        page.getByTestId("update-profile-submit").click();
+        page.waitForResponse(response ->
+                        response.url().contains("/users")
+                                && response.status() == 200
+                                && response.request().method().equals("PUT"),
+                () -> {
+            page.getByTestId("update-profile-submit").click();
+        });
+
     }
 
     public void modifyField(String fieldName) {
+        page.waitForResponse(response ->
+                response.url().endsWith("/users/me")
+                && response.status() == 200
+                && response.request().method().equals("GET"),
+                () -> {});
         page.getByLabel(fieldName).fill("Updated field");
     }
 
-    public void updateCurrentPassword() {
-        page.getByTestId("current-password").fill("Alessiomarzullo@12345");
+    public void updateCurrentPassword(boolean wrongCurrentPassword, boolean wrongConfirmationPassword) {
+        page.getByTestId("current-password").fill(wrongCurrentPassword ? "Wrong@123" : "Alessiomarzullo@12345");
         page.getByTestId("new-password").fill("EFGefg@6789");
-        page.getByTestId("new-password-confirm").fill("EFGefg@6789");
-        page.getByTestId("change-password-submit").click();
+        page.getByTestId("new-password-confirm").fill(wrongConfirmationPassword ? "AAAASS@123432" : "EFGefg@6789");
+
+        page.waitForResponse(response -> response.url().endsWith("/users/change-password")
+        && response.request().method().equals("POST"), () -> {
+            page.getByTestId("change-password-submit").click();
+        });
     }
 
     public String getAlertPasswordMessage() {
+        return page.getByRole(AriaRole.ALERT).textContent();
+    }
+
+    public void selectProfileSection(String sectionName) {
+        page.locator(".btn-group-vertical").getByText(sectionName).click();
+    }
+
+    public String getEmptyMessage() {
+       return page.locator("[data-test='page-title'] + div").innerText().trim();
+    }
+
+    public String getUpdatedField(String fieldName) {
+        page.waitForResponse(response ->
+                        response.url().endsWith("/users/me")
+                                && response.status() == 200
+                                && response.request().method().equals("GET"),
+                () -> {});
+
+        return page.getByLabel(fieldName).textContent();
+    }
+
+    public String getAlertWrongPassword() {
         return page.getByRole(AriaRole.ALERT).textContent();
     }
 }

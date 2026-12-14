@@ -54,4 +54,9 @@ public class NavigationPageStepDefinition {
     public void thePageURLShouldEndWith(String relativePath) {
        navigationBar.checkRelativePath(relativePath);
     }
+
+    @And("he reloads the page")
+    public void heReloadsThePage() {
+        navigationBar.reloadPage();
+    }
 }

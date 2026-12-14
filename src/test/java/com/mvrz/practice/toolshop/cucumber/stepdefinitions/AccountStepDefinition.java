@@ -1,6 +1,5 @@
 package com.mvrz.practice.toolshop.cucumber.stepdefinitions;
 
-import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import com.mvrz.practice.toolshop.catalog.pageobjects.NavigationBar;
 import com.mvrz.practice.toolshop.catalog.pageobjects.account.ProfilePage;
 import io.cucumber.java.Before;
@@ -48,7 +47,7 @@ public class AccountStepDefinition {
 
     @And("he updates the password")
     public void updatePassword() {
-        profilePage.updateCurrentPassword();
+        profilePage.updateCurrentPassword(false, false);
     }
 
 
@@ -56,5 +55,35 @@ public class AccountStepDefinition {
     public void theAlertPasswordMessageShouldBeDisplayed(String message) {
         Assertions.assertThat(profilePage.getAlertPasswordMessage()).isEqualTo(message);
 
+    }
+
+    @When("he opens the {string} section of the account")
+    public void heOpensTheSectionOfTheAccount(String sectionName) {
+        profilePage.selectProfileSection(sectionName);
+    }
+
+    @Then("the empty message {string} should be displayed")
+    public void theEmptyMessageShouldBeDisplayed(String expectedMessage) {
+        Assertions.assertThat(profilePage.getEmptyMessage()).contains(expectedMessage);
+    }
+
+    @Then("the {string} field should contain {string}")
+    public void theFieldShouldContain(String fieldUpdatedName, String expectedValue) {
+        Assertions.assertThat(profilePage.getUpdatedField(fieldUpdatedName)).isEqualTo(expectedValue);
+    }
+
+    @Then("the error password message {string} should be displayed")
+    public void theErrorPasswordMessageShouldBeDisplayed(String expectedErrorMessage) {
+        Assertions.assertThat(profilePage.getAlertWrongPassword()).contains(expectedErrorMessage);
+    }
+
+    @And("he updates the password using a wrong current password")
+    public void heUpdatesThePasswordUsingAWrongCurrentPassword() {
+        profilePage.updateCurrentPassword(true, false);
+    }
+
+    @And("he updates the password with a confirmation that does not match")
+    public void heUpdatesThePasswordWithAConfirmationThatDoesNotMatch() {
+        profilePage.updateCurrentPassword(false, true);
     }
 }

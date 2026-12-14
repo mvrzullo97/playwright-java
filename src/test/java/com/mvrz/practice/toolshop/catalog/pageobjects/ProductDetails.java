@@ -3,8 +3,10 @@ package com.mvrz.practice.toolshop.catalog.pageobjects;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import com.microsoft.playwright.options.AriaRole;
-import org.junit.jupiter.api.Assertions;
+import com.mvrz.practice.toolshop.domain.ProductSpecifications;
+import org.assertj.core.api.Assertions;
 
+import java.util.List;
 import java.util.Objects;
 
 public class ProductDetails {
@@ -14,7 +16,7 @@ public class ProductDetails {
         this.page = page;
     }
 
-    public void selectQuantity(int quantity) {
+    public void increaseQuantity(int quantity) {
         var increaseQuantityBtn = page.getByTestId("increase-quantity");
         int i;
         for (i = 1; i < quantity; i++) {increaseQuantityBtn.click();}
@@ -75,5 +77,40 @@ public class ProductDetails {
 
     public boolean productIsPresentInTheCart(String productName) {
         return page.getByTestId("product-title").getByText(productName).isVisible();
+    }
+
+    public void checkProductPrice(String expectedPrice) {
+        Assertions.assertThat(page.getByTestId("unit-price").textContent()).isEqualTo(expectedPrice);
+    }
+
+    public List<ProductSpecifications> getSpecifications() {
+        page.getByTestId("product-specs").waitFor();
+        return page.getByTestId("spec-row").all().stream()
+                .map(row -> new ProductSpecifications(
+                        Objects.requireNonNull(row.getByTestId("spec-name").textContent()).strip(),
+                        Objects.requireNonNull(row.getByTestId("spec-value").textContent()).strip()))
+                .toList();
+    }
+
+    public void checkSpecifications(List<ProductSpecifications> expectedSpecifications) {
+        Assertions.assertThat(getSpecifications())
+                .containsExactlyInAnyOrderElementsOf(expectedSpecifications);
+    }
+
+    public void decreaseQuantity(int quantity) {
+        var decreaseQuantityBtn = page.getByTestId("decrease-quantity");
+        for (int i = 0; i < quantity; i++) {decreaseQuantityBtn.click();}
+    }
+
+    public int getProductQuantity() {
+        return Integer.parseInt(page.getByTestId("quantity").inputValue());
+    }
+
+    public void clickAddFavouriteList() {
+        page.getByTestId("add-to-favorites").click();
+    }
+
+    public String getErrorMessage() {
+        return page.getByRole(AriaRole.ALERT).textContent();
     }
 }
