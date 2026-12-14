@@ -19,3 +19,6 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Local test credentials
+src/test/resources/data/valid-credentials/credentials.txt
