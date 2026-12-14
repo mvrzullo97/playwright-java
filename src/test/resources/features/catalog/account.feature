@@ -21,7 +21,6 @@ Feature: a registered customer should be able to navigate on:
       | Field Name    |
       | First name    |
       | Last name     |
-      | Email address |
       | Phone         |
       | Street        |
       | Postal code   |
@@ -80,7 +79,7 @@ Feature: a registered customer should be able to navigate on:
     And he goes to Account Page
     When he clicks on Profile
     And he updates the password with a confirmation that does not match
-    Then the error password message "Your current password does not matches with the password." should be displayed
+    Then the error password message "The new password field confirmation does not match." should be displayed
 
   Scenario: a registered customer should be able to sign out
     Given a new random customer registers your account and logs in

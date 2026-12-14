@@ -2,8 +2,13 @@ package com.mvrz.practice.toolshop.catalog.pageobjects.account;
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import com.microsoft.playwright.options.AriaRole;
 import org.assertj.core.api.SoftAssertions;
+import org.junit.jupiter.api.Assertions;
+
+import java.util.Objects;
+import java.util.regex.Pattern;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
@@ -95,7 +100,12 @@ public class ProfilePage {
                 && response.status() == 200
                 && response.request().method().equals("GET"),
                 () -> {});
-        page.getByLabel(fieldName).fill("Updated field");
+        if (Objects.equals(fieldName, "Phone") || Objects.equals(fieldName, "Postal code")) {
+            page.getByLabel(fieldName).fill("12345678");
+        } else {
+            page.getByLabel(fieldName).fill("Updated field");
+        }
+
     }
 
     public void updateCurrentPassword(boolean wrongCurrentPassword, boolean wrongConfirmationPassword) {
@@ -122,13 +132,8 @@ public class ProfilePage {
     }
 
     public String getUpdatedField(String fieldName) {
-        page.waitForResponse(response ->
-                        response.url().endsWith("/users/me")
-                                && response.status() == 200
-                                && response.request().method().equals("GET"),
-                () -> {});
-
-        return page.getByLabel(fieldName).textContent();
+        assertThat(page.getByLabel(fieldName)).hasValue(Pattern.compile(".+"));
+        return page.getByLabel(fieldName).inputValue();
     }
 
     public String getAlertWrongPassword() {

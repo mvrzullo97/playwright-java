@@ -69,7 +69,9 @@ public class AccountStepDefinition {
 
     @Then("the {string} field should contain {string}")
     public void theFieldShouldContain(String fieldUpdatedName, String expectedValue) {
-        Assertions.assertThat(profilePage.getUpdatedField(fieldUpdatedName)).isEqualTo(expectedValue);
+        navigationBar.checkRelativePath("/profile");
+        String actualValue = profilePage.getUpdatedField(fieldUpdatedName);
+        Assertions.assertThat(actualValue).isEqualTo(expectedValue);
     }
 
     @Then("the error password message {string} should be displayed")

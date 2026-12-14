@@ -41,8 +41,6 @@ public class NavigationBar {
         page.getByTestId("nav-my-favorites").click();
     }
 
-    public String getActualPage() {return page.url();}
-
     public void goToAccountPage() {
         page.getByTestId("nav-menu").click();
         page.getByTestId("nav-my-account").click();
@@ -56,7 +54,7 @@ public class NavigationBar {
     }
 
     public void checkRelativePath(String relativePath) {
-        PlaywrightAssertions.assertThat(page).hasURL(Pattern.compile(Pattern.quote(relativePath) + "$"));
+        PlaywrightAssertions.assertThat(page).hasURL(Pattern.compile(relativePath.replaceAll("[.*+?^${}()|\\[\\]\\\\]", "\\\\$0") + "$"));
     }
 
     public void checkUrl(String expectedUrl) {
