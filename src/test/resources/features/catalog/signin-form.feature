@@ -35,6 +35,21 @@ Feature: Sign-in
     And submits the Registration Form
     Then the Login Page should be displayed
 
+  Scenario: request a password reset without an email
+    When he goes to the Forgot Password Page
+    And he requests a password reset for ""
+    Then an error message "Email is required" should be displayed
+
+  Scenario: request a password reset for an email that is not registered
+    When he goes to the Forgot Password Page
+    And he requests a password reset for "nobody-registered@example.com"
+    Then the forgot password error "The selected email is invalid." should be displayed
+
+  Scenario: request a password reset with an invalid email format
+    When he goes to the Forgot Password Page
+    And he requests a password reset for "not-an-email"
+    Then the email field should be marked as invalid
+
     Scenario: data preparation to use valid credentials
       Given a new random customer registers your account and logs in
       Then a Customer is on the Home Page

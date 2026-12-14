@@ -81,3 +81,32 @@ Feature: Product Details
     And he selects "Combination Pliers"
     And he tries to add the product to the Favourite List
     Then the favourite error message "Unauthorized, can not add product to your favorite list." should be displayed
+
+  Scenario: the related products section should show other products of the same category
+    When he selects "Pliers"
+    Then the related products should be:
+      | Combination Pliers |
+      | Bolt Cutters       |
+      | Long Nose Pliers   |
+      | Slip Joint Pliers  |
+    And the related products should not contain "Pliers"
+
+  Scenario: open a related product from the product details
+    When he selects "Pliers"
+    And he opens the related product "Combination Pliers"
+    Then the product details of "Combination Pliers" should be displayed
+
+  Scenario Outline: an invalid quantity typed by hand should be reset to 1
+    When he selects "Pliers"
+    And he types "<Quantity>" as product quantity
+    Then the product quantity should be 1
+    Examples:
+      | Quantity |
+      | 0        |
+      | -3       |
+
+  Scenario: a product added with an invalid typed quantity should be added only once
+    When he selects "Pliers"
+    And he types "0" as product quantity
+    And he adds product to the cart
+    Then the cart icon should be displayed with quantity of 1
