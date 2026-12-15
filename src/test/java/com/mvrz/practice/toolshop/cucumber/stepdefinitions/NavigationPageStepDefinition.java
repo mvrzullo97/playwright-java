@@ -1,6 +1,5 @@
 package com.mvrz.practice.toolshop.cucumber.stepdefinitions;
 
-import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import com.mvrz.practice.toolshop.catalog.pageobjects.NavigationBar;
 import io.cucumber.java.Before;
 import io.cucumber.java.PendingException;
@@ -50,6 +49,11 @@ public class NavigationPageStepDefinition {
         navigationBar.goToCategory(categoryName);
     }
 
+    @When("he opens the URL {string}")
+    public void heOpensTheURL(String arg0) {
+        navigationBar.openAccountPageFromURL();
+    }
+
     @Then("the page URL should end with {string}")
     public void thePageURLShouldEndWith(String relativePath) {
        navigationBar.checkRelativePath(relativePath);
@@ -58,5 +62,20 @@ public class NavigationPageStepDefinition {
     @And("he reloads the page")
     public void heReloadsThePage() {
         navigationBar.reloadPage();
+    }
+
+    @When("he selects the language {string}")
+    public void heSelectsTheLanguage(String language) {
+        navigationBar.selectLanguage(language);
+    }
+
+    @Then("the navigation bar should show {string}, {string} and {string}")
+    public void theNavigationBarShouldShowAnd(String home, String contact, String signIn) {
+        navigationBar.checkTranslation(home, contact, signIn);
+    }
+
+    @When("he opens the Privacy Policy from the footer")
+    public void heOpensThePrivacyPolicyFromTheFooter() {
+        navigationBar.openPrivacyPolicy();
     }
 }

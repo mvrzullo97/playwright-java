@@ -3,8 +3,11 @@ package com.mvrz.practice.toolshop.catalog.pageobjects;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.assertions.PlaywrightAssertions;
+import com.microsoft.playwright.options.AriaRole;
 
 import java.util.regex.Pattern;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 public class NavigationBar {
 
@@ -21,6 +24,10 @@ public class NavigationBar {
 
     public void goToLogInPage() {
         page.getByTestId("nav-sign-in").click();
+    }
+
+    public void openAccountPageFromURL() {
+        page.navigate("https://practicesoftwaretesting.com//account");
     }
 
     public void goToRegistrationPage() {
@@ -68,6 +75,25 @@ public class NavigationBar {
     public void signOut() {
         page.getByTestId("nav-menu").click();
         page.getByTestId("nav-sign-out").click();
+    }
+
+    public void selectLanguage(String language) {
+        page.getByTestId("language-select").click();
+        page.waitForResponse(response ->
+                response.url().contains("/assets/i18n/"+ language.toLowerCase() +".json")
+        && response.request().method().equals("GET"), () -> {
+            page.getByRole(AriaRole.MENUITEM, new Page.GetByRoleOptions().setName(language).setExact(true)).click();
+        });
+    }
+
+    public void checkTranslation(String home, String contact, String signIn) {
+        assertThat(page.getByTestId("nav-home").textContent()).isEqualTo(home);
+        assertThat(page.getByTestId("nav-contact").textContent()).isEqualTo(contact);
+        assertThat(page.getByTestId("nav-sign-in").textContent()).isEqualTo(signIn);
+    }
+
+    public void openPrivacyPolicy() {
+        page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Privacy Policy")).click();
     }
 }
 
