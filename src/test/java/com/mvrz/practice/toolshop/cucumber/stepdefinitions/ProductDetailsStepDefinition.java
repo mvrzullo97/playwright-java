@@ -8,6 +8,7 @@ import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.assertj.core.api.Assert;
 import org.junit.jupiter.api.Assertions;
 
 import java.util.List;
@@ -124,5 +125,23 @@ public class ProductDetailsStepDefinition {
     public void theFavouriteErrorMessageShouldBeDisplayed(String expectedErrorMessage) {
         String actualErrorMessage = productDetails.getErrorMessage();
         assertThat(actualErrorMessage).isEqualTo(expectedErrorMessage);
+    }
+
+    @When("he adds {string} to the comparison")
+    public void heAddsToTheComparison(String productName) {
+        navigationBar.goToHomePage();
+        searchComponent.searchBy(productName);
+        productList.selectProductFromList(productName);
+        productDetails.compareProduct();
+    }
+
+    @Then("the comparison bar message {string} should be displayed")
+    public void theComparisonBarMessageShouldBeDisplayed(String expectedMessage) {
+        assertThat(productDetails.getComparisonMessage()).isEqualTo(expectedMessage);
+    }
+
+    @And("he opens the comparison")
+    public void heOpensTheComparison() {
+        productDetails.openComparison();
     }
 }

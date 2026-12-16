@@ -36,9 +36,9 @@ public class ProductList {
         return page.locator(".card").all()
                 .stream()
                 .map(productCard -> {
-                    String productName = productCard.getByTestId("product-name").textContent().strip();
+                    String productName = Objects.requireNonNull(productCard.getByTestId("product-name").textContent()).strip();
                     String productPrice = productCard.getByTestId("product-price").textContent();
-                    return new ProductSummary(productName, productPrice);
+                    return new ProductSummary(productName, productPrice, null);
                 }).toList();
 
     }

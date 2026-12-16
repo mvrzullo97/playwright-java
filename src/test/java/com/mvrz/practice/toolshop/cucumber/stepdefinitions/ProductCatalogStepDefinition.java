@@ -28,17 +28,17 @@ public class ProductCatalogStepDefinition {
         searchComponent = new SearchComponent(PlaywrightCucumberFixtures.getPage());
         productList = new ProductList(PlaywrightCucumberFixtures.getPage());
     }
-/*
+
     @DataTableType
     public ProductSummary productSummaryRow(Map<String, String> productData) {
-        return new ProductSummary(productData.get("Product"), productData.get("Price"));
+        return new ProductSummary(productData.get("Product"), productData.get("Price"), productData.get("Brand"));
     }
 
     @DataTableType
     public ProductSpecifications productSpecificationsSummaryRow(Map<String, String> specificationsProduct) {
         return new ProductSpecifications(specificationsProduct.get("specification"), specificationsProduct.get("value"));
     }
- */
+
     @When("he searches for {string}")
     public void heSearchesFor(String searchTerm) {
         searchComponent.searchBy(searchTerm);
@@ -49,8 +49,6 @@ public class ProductCatalogStepDefinition {
         List<String> matchingResults = productList.getProductNames();
         Assertions.assertThat(matchingResults).contains(productName);
     }
-
-
 
     @Then("the following products should be displayed:")
     public void theFollowingProductsShouldBeDisplayed(List<ProductSummary> expectedProductSummaries) {

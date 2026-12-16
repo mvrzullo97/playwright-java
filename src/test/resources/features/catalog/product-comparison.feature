@@ -17,7 +17,7 @@ Feature: Product Comparison
     And he opens the comparison
     Then the page URL should end with "/comparison"
     And the compared products should be:
-      | product            | price  | brand                |
+      | Product            | Price  | Brand                |
       | Combination Pliers | $14.15 | ForgeFlex Tools      |
       | Bolt Cutters       | $48.41 | MightyCraft Hardware |
 
@@ -27,7 +27,7 @@ Feature: Product Comparison
     And he opens the comparison
     And he removes "Bolt Cutters" from the comparison
     Then the compared products should be:
-      | product            | price  | brand           |
+      | Product            | Price  | Brand           |
       | Combination Pliers | $14.15 | ForgeFlex Tools |
 
   Scenario: clear the whole comparison
@@ -35,4 +35,4 @@ Feature: Product Comparison
     And he adds "Bolt Cutters" to the comparison
     And he opens the comparison
     And he clears the comparison
-    Then the comparison empty message "No products selected for comparison." should be displayed
+    Then the comparison empty message "No products selected for comparison. Add products from the overview page.Browse Products" should be displayed

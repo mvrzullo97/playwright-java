@@ -113,4 +113,20 @@ public class ProductDetails {
     public String getErrorMessage() {
         return page.getByRole(AriaRole.ALERT).textContent();
     }
+
+    public void compareProduct() {
+        page.getByTestId("add-to-compare").click();
+    }
+
+    public String getComparisonMessage() {
+        return (page.locator("[data-test='comparison-bar'] span:has(fa-icon)")).innerText().trim();
+    }
+
+    public void openComparison() {
+        page.waitForResponse(response -> response.url().contains("/graphql")
+                && response.status() == 200
+                && response.request().method().equals("POST"), () -> {
+            page.getByTestId("compare-link").click();
+        });
+    }
 }
