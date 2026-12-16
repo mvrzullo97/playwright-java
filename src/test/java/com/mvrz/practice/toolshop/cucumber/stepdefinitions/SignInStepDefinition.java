@@ -3,6 +3,7 @@ package com.mvrz.practice.toolshop.cucumber.stepdefinitions;
 import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import com.mvrz.practice.toolshop.catalog.pageobjects.*;
 import com.mvrz.practice.toolshop.catalog.pageobjects.CustomerForm;
+import com.mvrz.practice.toolshop.fixtures.PlaywrightCucumberFixtures;
 import io.cucumber.java.Before;
 import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
@@ -13,6 +14,8 @@ import org.assertj.core.api.Assertions;
 
 import java.util.Random;
 import java.util.stream.Collectors;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class SignInStepDefinition {
 
@@ -140,5 +143,16 @@ public class SignInStepDefinition {
     @When("he signs out")
     public void heSignsOut() {
         navigationBar.signOut();
+    }
+
+    @And("he requests a password reset for {string}")
+    public void heRequestsAPasswordResetFor(String email) {
+        logInForm.insertEmail(email);
+        logInForm.submitEmail();
+    }
+
+    @Then("the email field should be marked as invalid")
+    public void theEmailFieldShouldBeMarkedAsInvalid() {
+        assertTrue(logInForm.getInvalidMark());
     }
 }

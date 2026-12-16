@@ -1,6 +1,7 @@
 package com.mvrz.practice.toolshop.cucumber.stepdefinitions;
 
 import com.mvrz.practice.toolshop.catalog.pageobjects.NavigationBar;
+import com.mvrz.practice.toolshop.fixtures.PlaywrightCucumberFixtures;
 import io.cucumber.java.Before;
 import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
@@ -77,5 +78,10 @@ public class NavigationPageStepDefinition {
     @When("he opens the Privacy Policy from the footer")
     public void heOpensThePrivacyPolicyFromTheFooter() {
         navigationBar.openPrivacyPolicy();
+    }
+
+    @When("he goes to the Forgot Password Page")
+    public void heGoesToTheForgotPasswordPage() {
+        navigationBar.openForgotPasswordPage();
     }
 }

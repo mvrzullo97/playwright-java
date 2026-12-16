@@ -5,7 +5,7 @@ import org.junit.platform.suite.api.*;
 
 @Suite
 @IncludeEngines("cucumber")
-@SelectClasspathResource("features/catalog")
+@SelectClasspathResource("features/toolshop")
 @ConfigurationParameter(
         key = "cucumber.plugin",
         value = "io.qameta.allure.cucumber7jvm.AllureCucumber7Jvm,"

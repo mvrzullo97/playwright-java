@@ -2,8 +2,8 @@ package com.mvrz.practice.toolshop.cucumber.stepdefinitions;
 
 import com.mvrz.practice.toolshop.catalog.pageobjects.ProductComparison;
 import com.mvrz.practice.toolshop.domain.ProductSummary;
+import com.mvrz.practice.toolshop.fixtures.PlaywrightCucumberFixtures;
 import io.cucumber.java.Before;
-import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import org.assertj.core.api.Assertions;

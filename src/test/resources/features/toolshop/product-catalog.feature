@@ -19,6 +19,14 @@ Feature: Product Catalog
         | Wood Saw     | $12.18 |
         | Circular Saw | $80.19 |
 
+    Example: The one where Alessio searches in capital letters
+      When he searches for "PLIERS"
+      Then the products displayed should be:
+        | Combination Pliers |
+        | Pliers             |
+        | Long Nose Pliers   |
+        | Slip Joint Pliers  |
+
     Example: The one where Alessio searches for a product that doesn't exist
       When he searches for "Product-does-not-exist"
       Then no product should be displayed

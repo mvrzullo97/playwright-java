@@ -26,4 +26,16 @@ public class LogInForm {
         PlaywrightAssertions.assertThat(page)
                 .hasURL("https://practicesoftwaretesting.com/account");
     }
+
+    public void insertEmail(String email) {
+        page.getByPlaceholder("Your email").fill(email);
+    }
+
+    public void submitEmail() {
+        page.getByTestId("forgot-password-submit").click();
+    }
+
+    public boolean getInvalidMark() {
+        return page.getByTestId("email-error").isVisible();
+    }
 }

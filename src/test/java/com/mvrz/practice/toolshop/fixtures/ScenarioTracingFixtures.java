@@ -1,4 +1,4 @@
-package com.mvrz.practice.toolshop.cucumber.stepdefinitions;
+package com.mvrz.practice.toolshop.fixtures;
 
 import com.microsoft.playwright.BrowserContext;
 import com.microsoft.playwright.Tracing;

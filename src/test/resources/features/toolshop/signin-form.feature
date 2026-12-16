@@ -24,11 +24,6 @@ Feature: Sign-in
       | Your email      | Email is required    |
       | Your password   | Password is required |
 
-  # untestable perché il sito non permette lo storage delle utenze
-  #Scenario: log in successfully
-  #  When he logs in successfully with "ale.marz19@gmail.com" and "Marz@777"
-  #  Then the account page should be displayed
-
   Scenario: register a new account from zero
     And he goes to the Registration Page
     When he compiles correctly the Registration Form
@@ -43,7 +38,7 @@ Feature: Sign-in
   Scenario: request a password reset for an email that is not registered
     When he goes to the Forgot Password Page
     And he requests a password reset for "nobody-registered@example.com"
-    Then the forgot password error "The selected email is invalid." should be displayed
+    Then an error message "The selected email is invalid." should be displayed
 
   Scenario: request a password reset with an invalid email format
     When he goes to the Forgot Password Page

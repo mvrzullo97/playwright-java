@@ -95,6 +95,11 @@ public class NavigationBar {
     public void openPrivacyPolicy() {
         page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Privacy Policy")).click();
     }
+
+    public void openForgotPasswordPage() {
+        goToLogInPage();
+        page.getByTestId("forgot-password-link").click();
+    }
 }
 
 

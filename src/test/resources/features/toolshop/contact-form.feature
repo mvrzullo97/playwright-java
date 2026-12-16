@@ -20,3 +20,15 @@ Feature: Contact Form
       |Last name    |Last name is required|
       |Email address|Email is required|
       |Message *    |Message is required|
+
+  Scenario Outline: check contact form field validation for "<Contact Field>"
+    Given a Customer is on the Home Page
+    And he goes to Contact Page
+    When he compiles correctly the contact form
+    And he sets the contact field "<Contact Field>" to "<Value>"
+    And he submits the contact form
+    Then the error message "<Error Message>" should be displayed
+    Examples:
+      | Contact Field | Value        | Error Message                        |
+      | Email address | not-an-email | Email format is invalid              |
+      | Message *     | too short    | Message must be minimal 50 characters |
