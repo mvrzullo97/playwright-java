@@ -96,14 +96,10 @@ Feature: Product Details
     And he opens the related product "Combination Pliers"
     Then the product details of "Combination Pliers" should be displayed
 
-  Scenario Outline: an invalid quantity typed by hand should be reset to 1
+  Scenario: an alert message is displayed after put an invalid quantity typed by hand
     When he selects "Pliers"
-    And he types "<Quantity>" as product quantity
-    Then the product quantity should be 1
-    Examples:
-      | Quantity |
-      | 0        |
-      | -3       |
+    And he types "100" as product quantity
+    Then the alert warning message "You can order at most 99 of this product." should be displayed
 
   Scenario: a product added with an invalid typed quantity should be added only once
     When he selects "Pliers"

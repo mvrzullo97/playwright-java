@@ -19,9 +19,12 @@ public class ProductList {
     }
 
     public void selectProductFromList(String productName) {
-        var selectedItem = page.locator(".card-title").getByText(productName,
-                new Locator.GetByTextOptions().setExact(true));
-        selectedItem.click();
+        page.waitForResponse(response -> response.url().contains("/related")
+        && response.request().method().equals("GET")
+        && response.status() == 200, () -> {
+            page.locator(".card-title").getByText(productName,
+                    new Locator.GetByTextOptions().setExact(true)).click();
+        });
     }
 
     public List<String> getProductNames() {

@@ -110,8 +110,8 @@ public class ProductDetails {
         page.getByTestId("add-to-favorites").click();
     }
 
-    public String getErrorMessage() {
-        return page.getByRole(AriaRole.ALERT).textContent();
+    public String getAlertMessage() {
+        return Objects.requireNonNull(page.getByRole(AriaRole.ALERT).textContent()).strip();
     }
 
     public void compareProduct() {
@@ -128,5 +128,16 @@ public class ProductDetails {
                 && response.request().method().equals("POST"), () -> {
             page.getByTestId("compare-link").click();
         });
+    }
+
+    public void openRelatedProduct(String productName) {
+        page.locator("h5.card-title:text-is(\"" + productName + "\")").click();
+        page.waitForResponse(response -> response.url().contains("/related")
+        && response.request().method().equals("GET")
+        && response.status() == 200, () -> {});
+    }
+
+    public void typeQuantity(String quantity) {
+        page.getByTestId("quantity").fill(quantity);
     }
 }

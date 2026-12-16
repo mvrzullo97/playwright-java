@@ -1,14 +1,11 @@
 package com.mvrz.practice.toolshop.cucumber.stepdefinitions;
 
-import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import com.mvrz.practice.toolshop.catalog.pageobjects.*;
 import com.mvrz.practice.toolshop.domain.ProductSpecifications;
 import io.cucumber.java.Before;
-import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.assertj.core.api.Assert;
 import org.junit.jupiter.api.Assertions;
 
 import java.util.List;
@@ -21,6 +18,7 @@ public class ProductDetailsStepDefinition {
     ProductDetails productDetails;
     FavouriteList favouriteList;
     NavigationBar navigationBar;
+    ProductComparison productComparison;
 
     @Before
     public void setupPageObjects() {
@@ -29,6 +27,7 @@ public class ProductDetailsStepDefinition {
         productDetails = new ProductDetails(PlaywrightCucumberFixtures.getPage());
         favouriteList = new FavouriteList(PlaywrightCucumberFixtures.getPage());
         navigationBar = new NavigationBar(PlaywrightCucumberFixtures.getPage());
+        productDetails = new ProductDetails(PlaywrightCucumberFixtures.getPage());
     }
 
     @And("he selects {string}")
@@ -123,7 +122,7 @@ public class ProductDetailsStepDefinition {
 
     @Then("the favourite error message {string} should be displayed")
     public void theFavouriteErrorMessageShouldBeDisplayed(String expectedErrorMessage) {
-        String actualErrorMessage = productDetails.getErrorMessage();
+        String actualErrorMessage = productDetails.getAlertMessage();
         assertThat(actualErrorMessage).isEqualTo(expectedErrorMessage);
     }
 
@@ -143,5 +142,32 @@ public class ProductDetailsStepDefinition {
     @And("he opens the comparison")
     public void heOpensTheComparison() {
         productDetails.openComparison();
+    }
+
+    @And("he opens the related product {string}")
+    public void heOpensTheRelatedProduct(String productName) {
+        productDetails.openRelatedProduct(productName);
+    }
+
+    @Then("the related products should be:")
+    public void theRelatedProductsShouldBe(List<String> expectedRelatedProducts) {
+        List<String> relatedProducts = productComparison.getRelatedProducts();
+        org.assertj.core.api.Assertions.assertThat(relatedProducts).containsAnyElementsOf(expectedRelatedProducts);
+    }
+
+    @And("the related products should not contain {string}")
+    public void theRelatedProductsShouldNotContain(String productName) {
+        List<String> relatedProducts = productComparison.getRelatedProducts();
+        org.assertj.core.api.Assertions.assertThat(relatedProducts).doesNotContain(productName);
+    }
+
+    @And("he types {string} as product quantity")
+    public void heTypesAsProductQuantity(String quantity) {
+        productDetails.typeQuantity(quantity);
+    }
+
+    @Then("the alert warning message {string} should be displayed")
+    public void theAlertWarningMessageShouldBeDisplayed(String expectedMessage) {
+        assertThat(productDetails.getAlertMessage()).isEqualTo(expectedMessage);
     }
 }

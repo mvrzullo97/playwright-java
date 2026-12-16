@@ -46,5 +46,9 @@ public class ProductComparison {
     public String getComparisonMessage() {
         return page.getByTestId("comparison-empty").textContent();
     }
+
+    public List<String> getRelatedProducts() {
+        return page.locator(".card-title").allInnerTexts();
+    }
 }
 
