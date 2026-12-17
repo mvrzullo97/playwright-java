@@ -1,6 +1,8 @@
 package com.mvrz.practice.toolshop.catalog.pageobjects;
 
+import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.assertions.LocatorAssertions;
 import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import com.microsoft.playwright.options.AriaRole;
 import com.mvrz.practice.toolshop.domain.ProductSpecifications;
@@ -30,10 +32,14 @@ public class ProductDetails {
     }
 
     public void addProductInCart() {
-        page.getByTestId("add-to-cart").click();
-        PlaywrightAssertions.assertThat(page.getByRole(AriaRole.ALERT,
-                new Page.GetByRoleOptions().setName(" Product added to shopping cart. "))).isVisible();
+        Locator addToCartButton = page.getByTestId("add-to-cart");
+        Locator alert = page.getByRole(AriaRole.ALERT,
+                new Page.GetByRoleOptions().setName("Product added to shopping cart."));
 
+        addToCartButton.click();
+        PlaywrightAssertions.assertThat(alert).isVisible();
+        PlaywrightAssertions.assertThat(alert).isHidden(
+                new LocatorAssertions.IsHiddenOptions().setTimeout(10_000));
     }
 
     public void addProductToFavouriteList() {

@@ -17,7 +17,7 @@ Feature: Shopping Cart
     When he selects "Bolt Cutters"
     And he adds product to the cart
     And he goes to Cart Page
-    And he changes the cart quantity of "Bolt Cutters" to 3
+    And he changes the cart quantity of "Bolt Cutters" to "3"
     Then the cart alert message "Product quantity updated." should be displayed
     And the cart line price of "Bolt Cutters" should be "$145.23"
     And the cart total should be "$145.23"

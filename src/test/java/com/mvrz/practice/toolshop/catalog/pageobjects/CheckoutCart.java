@@ -6,6 +6,11 @@ import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import com.microsoft.playwright.options.AriaRole;
 import org.junit.jupiter.api.Assertions;
 
+import java.util.Objects;
+import java.util.regex.Pattern;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
 public class CheckoutCart {
     private final Page page;
 
@@ -65,7 +70,7 @@ public class CheckoutCart {
     }
 
     public String getAlertMessage() {
-        return page.locator(".alert.alert-danger").textContent();
+        return page.getByRole(AriaRole.ALERT).textContent();
     }
 
     public void checkAddressAutoFill() {
@@ -148,5 +153,41 @@ public class CheckoutCart {
         page.getByPlaceholder("Bank Name").fill("Random Bank");
         page.getByPlaceholder("Account Name").fill("Random Account");
         page.getByPlaceholder("Account Number").fill("12345");
+    }
+
+    private static String escapeRegex(String text) {
+        return text.replaceAll("[.*+?^${}()|\\[\\]\\\\]", "\\\\$0");
+    }
+
+    private Locator getProductRow(String productName) {
+        return page.locator("tbody tr").filter(new Locator.FilterOptions()
+                .setHas(page.getByTestId("product-title")
+                        .filter(new Locator.FilterOptions().setHasText(
+                                Pattern.compile("^\\s*" + escapeRegex(productName) + "\\s*$")))));
+    }
+
+    public void checkProductInfos(String productName, String productPrice) {
+        Locator rowProduct = getProductRow(productName);
+        assertThat(Objects.requireNonNull(rowProduct.getByTestId("line-price").textContent()).trim()).contains(productPrice);
+        assertThat(Objects.requireNonNull(rowProduct.getByTestId("product-title").textContent()).trim()).contains(productName);
+    }
+
+    public String getCartTotal() {
+        return page.getByTestId("cart-total").textContent();
+    }
+
+    public void changeCartQuantity(String productName, String quantity) {
+        Locator rowProduct = getProductRow(productName);
+        rowProduct.getByTestId("product-quantity").fill(quantity);
+        page.waitForResponse(response -> response.url().contains("/product/quantity")
+        && response.request().method().equals("PUT")
+        && response.status() == 200, () -> {
+            rowProduct.getByTestId("product-quantity").press("Enter");
+        });
+
+    }
+
+    public String getEmptyMessage() {
+        return page.getByText("The cart is empty").innerText().trim();
     }
 }

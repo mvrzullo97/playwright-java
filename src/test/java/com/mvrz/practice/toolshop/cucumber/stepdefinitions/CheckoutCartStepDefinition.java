@@ -3,6 +3,7 @@ package com.mvrz.practice.toolshop.cucumber.stepdefinitions;
 import com.mvrz.practice.toolshop.catalog.pageobjects.*;
 import com.mvrz.practice.toolshop.fixtures.PlaywrightCucumberFixtures;
 import io.cucumber.java.Before;
+import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -117,5 +118,30 @@ public class CheckoutCartStepDefinition {
     @Then("the operation success message {string} should be displayed")
     public void theOperationSuccessMessageShouldBeDisplayed(String expectedMessage) {
         Assertions.assertThat(checkoutCart.getConfirmationMessage()).contains(expectedMessage);
+    }
+
+    @Then("the cart line price of {string} should be {string}")
+    public void theCartLinePriceOfShouldBe(String productName, String productPrice) {
+        checkoutCart.checkProductInfos(productName, productPrice);
+    }
+
+    @And("the cart total should be {string}")
+    public void theCartTotalShouldBe(String expectedTotal) {
+        Assertions.assertThat(checkoutCart.getCartTotal()).isEqualTo(expectedTotal);
+    }
+
+    @And("he changes the cart quantity of {string} to {string}")
+    public void heChangesTheCartQuantityOfTo(String productName, String quantity) {
+        checkoutCart.changeCartQuantity(productName, quantity);
+    }
+
+    @Then("the cart alert message {string} should be displayed")
+    public void theCartAlertMessageShouldBeDisplayed(String expectedMessage) {
+        Assertions.assertThat(checkoutCart.getAlertMessage()).contains(expectedMessage);
+    }
+
+    @And("the cart empty message {string} should be displayed")
+    public void theCartEmptyMessageShouldBeDisplayed(String expectedMessage) {
+        Assertions.assertThat(checkoutCart.getEmptyMessage()).contains(expectedMessage);
     }
 }
