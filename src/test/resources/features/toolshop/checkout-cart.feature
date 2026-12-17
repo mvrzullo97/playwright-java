@@ -32,7 +32,7 @@ Feature: Checkout Cart
       And he compiles the guest form
       And he deletes "<Field name>"
       And he submits the guest form
-      Then the alert message "<Alert message>" should be displayed
+      Then the alert message "<Alert message>" for "<Field name>" should be displayed
       Examples:
         | Field name      | Alert message          |
         | Your email      | Email is required      |

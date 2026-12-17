@@ -59,4 +59,7 @@ public class ContactForm {
         return page.getByRole(AriaRole.ALERT).textContent();
     }
 
+    public void compileField(String fieldName, String value) {
+        page.getByLabel(fieldName).fill(value);
+    }
 }

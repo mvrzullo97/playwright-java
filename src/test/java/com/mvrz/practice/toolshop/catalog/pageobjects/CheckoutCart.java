@@ -69,8 +69,17 @@ public class CheckoutCart {
         guestForm.getByPlaceholder(fieldName).clear();
     }
 
-    public String getAlertMessage() {
-        return page.getByRole(AriaRole.ALERT).textContent();
+    public String getAlertMessage(String fieldName) {
+        if (fieldName != null) {
+            return page.getByTestId("guest-"
+                            + fieldName.replace("Your ", "")
+                            .replace(" ", "-")
+                            +"-error")
+                    .textContent();
+        } else {
+            return page.getByRole(AriaRole.ALERT).textContent();
+        }
+
     }
 
     public void checkAddressAutoFill() {

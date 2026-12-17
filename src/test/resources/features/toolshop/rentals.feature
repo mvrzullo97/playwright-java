@@ -15,7 +15,65 @@ Feature: Rentals
 
   Scenario: a rental product is booked by duration instead of by quantity
     When he opens the category "Rentals" from the navigation bar
-    And he opens the rental "Excavator"
+    And he opens the rental product "Excavator"
     Then the product details of "Excavator" should be displayed
     And the rental duration slider should be displayed
     And the product quantity selector should not be displayed
+
+  Scenario Outline: every rental product can be opened from the Rentals page
+    When he opens the category "Rentals" from the navigation bar
+    And he opens the rental product "<RentalProduct>"
+    Then the product details of "<RentalProduct>" should be displayed
+    And the rental duration slider should be displayed
+    Examples:
+      | RentalProduct   |
+      | Excavator |
+      | Bulldozer |
+      | Crane     |
+
+  Scenario: a rental product can be added to the cart with the default duration
+    When he opens the category "Rentals" from the navigation bar
+    And he opens the rental product "Excavator"
+    And he adds product to the cart
+    Then the cart icon should be displayed with quantity of 1
+
+  Scenario: the rental duration chosen on the slider becomes the cart quantity
+    When he opens the category "Rentals" from the navigation bar
+    And he opens the rental product "Bulldozer"
+    And he sets the rental duration to 4 hours
+    And he adds product to the cart
+    Then the cart icon should be displayed with quantity of 4
+
+  Scenario Outline: the rental product has a cost per hour
+    When he opens the category "Rentals" from the navigation bar
+    And he opens the rental product "<RentalProduct>"
+    Then the cost per hours "<CostPerHour>" should be displayed
+    Examples:
+      | RentalProduct    | CostPerHour |
+      | Excavator        | $136.50     |
+      | Bulldozer        | $147.50     |
+      | Crane            | $153.50     |
+
+  Scenario Outline: the rental duration change the total price
+    When he opens the category "Rentals" from the navigation bar
+    And he opens the rental product "<RentalProduct>"
+    And he sets the rental duration to <RentalDuration> hours
+    And the cost per hours "<CostPerHour>" should be displayed
+    Then the total price "<TotalPrice>" should be displayed
+    Examples:
+      | RentalProduct |RentalDuration| CostPerHour | TotalPrice |
+      | Excavator     | 2            | $136.50     | $273.00    |
+      | Bulldozer     | 3            | $147.50     | $442.50    |
+      | Crane         | 8            | $153.50     | $1228.00   |
+
+  Scenario: a rental product and a regular product can be in the cart together
+    When he opens the category "Rentals" from the navigation bar
+    And he opens the rental product "Excavator"
+    And he sets the rental duration to 5 hours
+    And he adds product to the cart
+    And he goes to Home Page
+    And he selects "Bolt Cutters"
+    And he adds product to the cart
+    And he goes to Cart Page
+    Then the cart line price of "Bolt Cutters" should be "48.41"
+    And the cart line price of "Excavator" should be "682.50"

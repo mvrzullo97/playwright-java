@@ -3,6 +3,8 @@ package com.mvrz.practice.toolshop.catalog.pageobjects;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.assertions.PlaywrightAssertions;
 
+import java.util.Objects;
+
 public class LogInForm {
 
     private final Page page;
@@ -18,7 +20,7 @@ public class LogInForm {
 
     public void submitLoginForm() {page.getByTestId("login-submit").click();}
 
-    public String getErrorMessage() {return page.locator(".alert-danger").textContent();}
+    public String getErrorMessage() {return Objects.requireNonNull(page.locator(".alert-danger").textContent()).trim();}
 
     public void deleteField(String fieldName) {page.getByPlaceholder(fieldName).clear();}
 

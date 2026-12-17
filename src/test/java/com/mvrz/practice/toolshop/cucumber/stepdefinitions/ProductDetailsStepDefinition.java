@@ -4,6 +4,7 @@ import com.mvrz.practice.toolshop.catalog.pageobjects.*;
 import com.mvrz.practice.toolshop.domain.ProductSpecifications;
 import com.mvrz.practice.toolshop.fixtures.PlaywrightCucumberFixtures;
 import io.cucumber.java.Before;
+import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -20,6 +21,7 @@ public class ProductDetailsStepDefinition {
     FavouriteList favouriteList;
     NavigationBar navigationBar;
     ProductComparison productComparison;
+    RentalProduct rentalProduct;
 
     @Before
     public void setupPageObjects() {
@@ -29,6 +31,8 @@ public class ProductDetailsStepDefinition {
         favouriteList = new FavouriteList(PlaywrightCucumberFixtures.getPage());
         navigationBar = new NavigationBar(PlaywrightCucumberFixtures.getPage());
         productDetails = new ProductDetails(PlaywrightCucumberFixtures.getPage());
+        rentalProduct = new RentalProduct(PlaywrightCucumberFixtures.getPage());
+        productComparison = new ProductComparison(PlaywrightCucumberFixtures.getPage());
     }
 
     @And("he selects {string}")
@@ -170,5 +174,10 @@ public class ProductDetailsStepDefinition {
     @Then("the alert warning message {string} should be displayed")
     public void theAlertWarningMessageShouldBeDisplayed(String expectedMessage) {
         assertThat(productDetails.getAlertMessage()).isEqualTo(expectedMessage);
+    }
+
+    @And("the product quantity selector should not be displayed")
+    public void theProductQuantitySelectorShouldNotBeDisplayed() {
+        org.junit.jupiter.api.Assertions.assertFalse(rentalProduct.getProductQuantitySelector());
     }
 }

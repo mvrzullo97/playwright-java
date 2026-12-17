@@ -87,9 +87,9 @@ public class CheckoutCartStepDefinition {
         checkoutCart.clearFieldName(fieldName);
     }
 
-    @Then("the alert message {string} should be displayed")
-    public void alertMessageShouldBeDisplayed(String actualAlert) {
-        Assertions.assertThat(checkoutCart.getAlertMessage()).isEqualTo(actualAlert);
+    @Then("the alert message {string} for {string} should be displayed")
+    public void alertMessageShouldBeDisplayed(String actualAlert, String fieldName) {
+        Assertions.assertThat(checkoutCart.getAlertMessage(fieldName)).isEqualTo(actualAlert);
     }
 
     @When("he compiles the billing address form")
@@ -137,7 +137,7 @@ public class CheckoutCartStepDefinition {
 
     @Then("the cart alert message {string} should be displayed")
     public void theCartAlertMessageShouldBeDisplayed(String expectedMessage) {
-        Assertions.assertThat(checkoutCart.getAlertMessage()).contains(expectedMessage);
+        Assertions.assertThat(checkoutCart.getAlertMessage(null)).contains(expectedMessage);
     }
 
     @And("the cart empty message {string} should be displayed")

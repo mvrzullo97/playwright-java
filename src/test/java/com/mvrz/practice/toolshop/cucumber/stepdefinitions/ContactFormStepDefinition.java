@@ -4,6 +4,7 @@ import com.mvrz.practice.toolshop.catalog.pageobjects.ContactForm;
 import com.mvrz.practice.toolshop.catalog.pageobjects.NavigationBar;
 import com.mvrz.practice.toolshop.fixtures.PlaywrightCucumberFixtures;
 import io.cucumber.java.Before;
+import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -47,5 +48,10 @@ public class ContactFormStepDefinition {
     @Then("the error message {string} should be displayed")
     public void theErrorMessageShouldBeDisplayed(String expectedMessage) {
         Assertions.assertThat(contactForm.getMandatoryFieldMessage()).contains(expectedMessage);
+    }
+
+    @And("he sets the contact field {string} to {string}")
+    public void heSetsTheContactFieldTo(String fieldName, String value) {
+        contactForm.compileField(fieldName, value);
     }
 }
