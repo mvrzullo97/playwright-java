@@ -60,13 +60,9 @@ public class NavigationBar {
                 .click();
     }
 
-    public void checkRelativePath(String relativePath) {
-        PlaywrightAssertions.assertThat(page).hasURL(Pattern.compile(relativePath.replaceAll("[.*+?^${}()|\\[\\]\\\\]", "\\\\$0") + "$"));
-    }
+    public void checkRelativePath(String relativePath) {PlaywrightAssertions.assertThat(page).hasURL(Pattern.compile(relativePath.replaceAll("[.*+?^${}()|\\[\\]\\\\]", "\\\\$0") + "$"));}
 
-    public void checkUrl(String expectedUrl) {
-        PlaywrightAssertions.assertThat(page).hasURL(expectedUrl);
-    }
+    public void checkUrl(String expectedUrl) {PlaywrightAssertions.assertThat(page).hasURL(expectedUrl);}
 
     public void reloadPage() {
         page.reload();
@@ -100,6 +96,10 @@ public class NavigationBar {
         goToLogInPage();
         page.getByTestId("forgot-password-link").click();
     }
+
+    public void openChatAssistant() {page.getByTestId("chat-toggle").click();}
+
+    public void closeChatAssistant() {page.getByTestId("chat-close").click();}
 }
 
 
