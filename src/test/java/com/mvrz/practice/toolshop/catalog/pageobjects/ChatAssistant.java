@@ -3,6 +3,7 @@ package com.mvrz.practice.toolshop.catalog.pageobjects;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.assertions.PlaywrightAssertions;
+import org.assertj.core.api.Assertions;
 
 import java.util.List;
 
@@ -56,5 +57,21 @@ public class ChatAssistant {
         checkLastMessage("Would you like to add this to your cart?"); // summary is complete
         List<String> messages = page.locator(".message-content").allInnerTexts();
         return messages.subList(messages.lastIndexOf("Order Summary:") + 1, messages.size());
+    }
+
+    public String getLastMessage() {
+        return lastMessage().locator(".message-content").textContent();
+    }
+
+    public List<String> getAllChatMessages() {
+        return page.locator(".message-content").allTextContents()
+                .stream()
+                .map(String::trim)
+                .toList();
+    }
+
+    public void checkInfos(String street, String city, String state) {
+        List<String> results = getAllChatMessages();
+        Assertions.assertThat(results).contains(street, city, state);
     }
 }

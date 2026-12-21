@@ -11,6 +11,7 @@ import io.cucumber.java.en.When;
 import org.assertj.core.api.Assertions;
 
 import java.util.List;
+import java.util.Objects;
 
 public class ChatAssistantStepDefinition {
 
@@ -64,4 +65,26 @@ public class ChatAssistantStepDefinition {
         Assertions.assertThat(chatAssistant.getOrderSummary())
                 .contains(productName, expectedQuantity, expectedTotal);
     }
+
+    @And("he sends {int} messages in the chat:")
+    public void heSendsInTheChat(int numberMessages, List<String> infos) {
+        int i = 0;
+        while (i < numberMessages) {
+            chatAssistant.sendMessage(infos.get(i));
+            i+=1;
+        }
+    }
+
+    @And("the chat billing address should be {string}, {string}, {string}")
+    public void theChatBillingAddressShouldBe(String street, String city, String state) {
+        chatAssistant.checkInfos(street, city, state);
+    }
+
+    @Then("the chat cart total should be {string}")
+    public void theChatCartTotalShouldBe(String expectedPrice) {
+        List<String> messages = chatAssistant.getAllChatMessages();
+        String actualPrice = messages.get(messages.indexOf("Total:") + 1);
+        Assertions.assertThat(actualPrice).isEqualTo(expectedPrice);
+    }
+
 }

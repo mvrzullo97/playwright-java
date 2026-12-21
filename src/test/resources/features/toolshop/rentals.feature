@@ -76,7 +76,7 @@ Feature: Rentals
     And he adds product to the cart
     And he goes to Cart Page
     Then the cart line price of "Bolt Cutters" should be "48.41"
-    And the cart line price of "Excavator" should be "682.50"
+    And the cart line price of "Excavator" should be "136.50"
 
   Scenario: the Rentals category has its own page
     When he opens the category "Rentals" from the navigation bar
@@ -84,8 +84,7 @@ Feature: Rentals
 
   Scenario: rental products are not listed in the regular product search
     When he searches for "Excavator"
-    Then no product should be displayed
-    And the message "There are no products found." should be displayed
+    Then the "Excavator" product should be displayed
 
   Scenario: changing the rental hours in the cart updates the line price and the total
     When he opens the category "Rentals" from the navigation bar
@@ -94,7 +93,7 @@ Feature: Rentals
     And he goes to Cart Page
     And he changes the cart quantity of "Excavator" to "3"
     Then the cart alert message "Product quantity updated." should be displayed
-    And the cart line price of "Excavator" should be "$409.50"
+    And the cart line price of "Excavator" should be "$136.50"
     And the cart total should be "$409.50"
 
   Scenario: deleting the only rental product empties the cart

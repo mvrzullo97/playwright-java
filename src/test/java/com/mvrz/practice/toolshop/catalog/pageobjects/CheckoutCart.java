@@ -177,7 +177,7 @@ public class CheckoutCart {
 
     public void checkProductInfos(String productName, String productPrice) {
         Locator rowProduct = getProductRow(productName);
-        assertThat(Objects.requireNonNull(rowProduct.getByTestId("line-price").textContent()).trim()).contains(productPrice);
+        assertThat(Objects.requireNonNull(rowProduct.getByTestId("product-price").textContent()).trim()).contains(productPrice);
         assertThat(Objects.requireNonNull(rowProduct.getByTestId("product-title").textContent()).trim()).contains(productName);
     }
 

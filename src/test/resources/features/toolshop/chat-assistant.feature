@@ -184,7 +184,7 @@ Feature: Chat Assistant
     And he opens the chat assistant
     And he chooses "Checkout" in the chat
     And he chooses "Continue as guest" in the chat
-    And he sends in the chat:
+    And he sends 8 messages in the chat:
       | guest.tester@example.com |
       | Guest                    |
       | Tester                   |
@@ -201,7 +201,7 @@ Feature: Chat Assistant
     And he opens the chat assistant
     And he chooses "Checkout" in the chat
     And he chooses "Continue as guest" in the chat
-    And he sends in the chat:
+    And he sends 8 messages in the chat:
       | guest.tester@example.com |
       | Guest                    |
       | Tester                   |
@@ -223,7 +223,7 @@ Feature: Chat Assistant
 
   Scenario: a support ticket is created through the chat
     When he chooses "Create support ticket" in the chat
-    And he sends in the chat:
+    And he sends 3 messages in the chat:
       | Guest                    |
       | Tester                   |
       | guest.tester@example.com |
@@ -234,7 +234,7 @@ Feature: Chat Assistant
 
   Scenario: the support ticket offers the subjects of the contact form
     When he chooses "Create support ticket" in the chat
-    And he sends in the chat:
+    And he sends 3 messages in the chat:
       | Guest                    |
       | Tester                   |
       | guest.tester@example.com |
@@ -248,7 +248,7 @@ Feature: Chat Assistant
 
   Scenario: the support ticket rejects an invalid email
     When he chooses "Create support ticket" in the chat
-    And he sends in the chat:
+    And he sends 3 messages in the chat:
       | Guest       |
       | Tester      |
       | wrong-email |
@@ -256,7 +256,7 @@ Feature: Chat Assistant
 
   Scenario: the support ticket message must be at least 50 characters long
     When he chooses "Create support ticket" in the chat
-    And he sends in the chat:
+    And he sends 3 messages in the chat:
       | Guest                    |
       | Tester                   |
       | guest.tester@example.com |
