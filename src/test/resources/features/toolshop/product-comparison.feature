@@ -21,6 +21,28 @@ Feature: Product Comparison
       | Combination Pliers | $14.15 | ForgeFlex Tools      |
       | Bolt Cutters       | $48.41 | MightyCraft Hardware |
 
+  Scenario: no more than four products can be compared
+    When he adds "Combination Pliers" to the comparison
+    And he adds "Pliers" to the comparison
+    And he adds "Bolt Cutters" to the comparison
+    And he adds "Long Nose Pliers" to the comparison
+    And he adds "Slip Joint Pliers" to the comparison
+    Then the comparison bar message "4 product(s) selected" should be displayed
+
+  Scenario: the comparison is kept after reloading the page
+    When he adds "Combination Pliers" to the comparison
+    And he adds "Bolt Cutters" to the comparison
+    And he reloads the page
+    Then the comparison bar message "2 product(s) selected" should be displayed
+
+  Scenario: the comparison shows the availability of each product
+    When he adds "Combination Pliers" to the comparison
+    And he adds "Long Nose Pliers" to the comparison
+    And he opens the comparison
+    Then the compared availability should be:
+      | Combination Pliers | In Stock     |
+      | Long Nose Pliers   | Out of Stock |
+
   Scenario: remove a product from the comparison
     When he adds "Combination Pliers" to the comparison
     And he adds "Bolt Cutters" to the comparison

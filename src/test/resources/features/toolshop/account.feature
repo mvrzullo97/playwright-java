@@ -81,6 +81,13 @@ Feature: a registered customer should be able to navigate on:
     And he updates the password with a confirmation that does not match
     Then the error password message "The new password field confirmation does not match." should be displayed
 
+  Scenario: a completed order appears in the invoices
+    Given a new random customer registers your account and logs in
+    And he completes an order for "Hammer" paying with "Cash on Delivery"
+    And he goes to Account Page
+    When he opens the "Invoices" section of the account
+    Then the invoice of the order should be displayed with total "$12.58"
+
   Scenario: a registered customer should be able to sign out
     Given a new random customer registers your account and logs in
     When he signs out

@@ -21,6 +21,21 @@ Feature: Contact Form
       |Email address|Email is required|
       |Message *    |Message is required|
 
+  Scenario: the subject of the contact form is mandatory
+    Given a Customer is on the Home Page
+    And he goes to Contact Page
+    When he compiles the contact form without a subject
+    And he submits the contact form
+    Then the error message "Subject is required" should be displayed
+
+  Scenario: a non-empty attachment is rejected
+    Given a Customer is on the Home Page
+    And he goes to Contact Page
+    When he compiles correctly the contact form
+    And he attaches a file that is not empty
+    And he submits the contact form
+    Then the error message "File should be empty." should be displayed
+
   Scenario Outline: check contact form field validation for "<Contact Field>"
     Given a Customer is on the Home Page
     And he goes to Contact Page

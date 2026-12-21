@@ -25,6 +25,10 @@ Feature: Site Navigation
     When he opens the URL "/account"
     Then the Login Page should be displayed
 
+  Scenario: an unknown URL redirects to the Home Page
+    When he opens the URL "/no-such-page"
+    Then the page URL should end with "practicesoftwaretesting.com/"
+
   Scenario: open the Privacy Policy from the footer
     When he opens the Privacy Policy from the footer
     Then the page URL should end with "/privacy"

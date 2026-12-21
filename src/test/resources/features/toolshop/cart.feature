@@ -40,3 +40,41 @@ Feature: Shopping Cart
     Then the cart alert message "Product deleted." should be displayed
     And the cart empty message "The cart is empty. Nothing to display." should be displayed
     And the cart icon should not be visible
+
+  Scenario: a cart quantity above the maximum is capped at 99
+    When he selects "Combination Pliers"
+    And he adds product to the cart
+    And he goes to Cart Page
+    And he changes the cart quantity of "Combination Pliers" to "100"
+    Then the cart alert message "You can order at most 99 of this product." should be displayed
+    And the cart total should be "$1,400.85"
+
+  Scenario: a cart quantity of 0 goes back to 1
+    When he selects "Combination Pliers"
+    And he adds product to the cart
+    And he goes to Cart Page
+    And he changes the cart quantity of "Combination Pliers" to "0"
+    Then the cart line price of "Combination Pliers" should be "$14.15"
+    And the cart total should be "$14.15"
+
+  Scenario: a cart with a regular and a rental product gets a 15% discount
+    When he selects "Bolt Cutters"
+    And he adds product to the cart
+    And he opens the category "Rentals" from the navigation bar
+    And he opens the rental product "Excavator"
+    And he adds product to the cart
+    And he goes to Cart Page
+    Then the cart subtotal should be "$184.91"
+    And the cart discount should be "$27.74"
+    And the cart total should be "$157.17"
+
+  Scenario: removing the rental product removes the discount
+    When he selects "Bolt Cutters"
+    And he adds product to the cart
+    And he opens the category "Rentals" from the navigation bar
+    And he opens the rental product "Excavator"
+    And he adds product to the cart
+    And he goes to Cart Page
+    And he deletes "Excavator" from the cart
+    Then the cart discount should not be displayed
+    And the cart total should be "$48.41"

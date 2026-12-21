@@ -27,6 +27,14 @@ Feature: Product Catalog
         | Long Nose Pliers   |
         | Slip Joint Pliers  |
 
+    Example: The one where Alessio types spaces around the keyword
+      When he searches for "  pliers  "
+      Then the products displayed should be:
+        | Combination Pliers |
+        | Pliers             |
+        | Long Nose Pliers   |
+        | Slip Joint Pliers  |
+
     Example: The one where Alessio searches for a product that doesn't exist
       When he searches for "Product-does-not-exist"
       Then no product should be displayed

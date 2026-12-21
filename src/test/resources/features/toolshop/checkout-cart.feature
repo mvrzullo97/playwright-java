@@ -63,6 +63,18 @@ Feature: Checkout Cart
         |Buy Now Pay Later|
         |Gift Card        |
 
+    Scenario Outline: the credit card form rejects an invalid "<Field>"
+      Given a Customer added "Hammer" to the cart and compiled guest form
+      When he compiles the billing address form
+      And he proceeds to checkout
+      And he fills the credit card field "<Field>" with "<Value>"
+      Then the payment error "<Error>" should be displayed
+      Examples:
+        | Field           | Value   | Error                                  |
+        | Card number     | 123     | Invalid card number format.            |
+        | Expiration date | 01/2020 | Expiration date must be in the future. |
+        | CVV             | 1       | CVV must be 3 or 4 digits.             |
+
 
 
 
