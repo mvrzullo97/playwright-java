@@ -144,4 +144,24 @@ public class CheckoutCartStepDefinition {
     public void theCartEmptyMessageShouldBeDisplayed(String expectedMessage) {
         Assertions.assertThat(checkoutCart.getEmptyMessage()).contains(expectedMessage);
     }
+
+    @Then("the cart subtotal should be {string}")
+    public void theCartSubtotalShouldBe(String expectedSubtotal) {
+        Assertions.assertThat(checkoutCart.getSubTotal()).isEqualTo(expectedSubtotal);
+    }
+
+    @And("the cart discount should be {string}")
+    public void theCartDiscountShouldBe(String expectedDiscountPrice) {
+        Assertions.assertThat(checkoutCart.getDiscountPrice()).isEqualTo(expectedDiscountPrice);
+    }
+
+    @And("he deletes {string} from the cart")
+    public void heDeletesFromTheCart(String productName) {
+        checkoutCart.deleteProduct(productName);
+    }
+
+    @Then("the cart discount should not be displayed")
+    public void theCartDiscountShouldNotBeDisplayed() {
+        org.junit.jupiter.api.Assertions.assertFalse(checkoutCart.isDiscount());
+    }
 }

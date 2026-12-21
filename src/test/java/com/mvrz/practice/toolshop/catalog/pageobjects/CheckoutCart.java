@@ -199,4 +199,21 @@ public class CheckoutCart {
     public String getEmptyMessage() {
         return page.getByText("The cart is empty").innerText().trim();
     }
+
+    public String getSubTotal() {return page.getByTestId("cart-subtotal").textContent();}
+
+    public String getDiscountPrice() {
+        return Objects.requireNonNull(page.getByTestId("cart-discount")
+                        .textContent())
+                .replace("- ", "");}
+
+    public void deleteProduct(String productName) {
+        Locator rowProduct = getProductRow(productName);
+        rowProduct.locator("a.btn.btn-danger").click();
+        Assertions.assertTrue(page.getByRole(AriaRole.ALERT).isVisible());
+    }
+
+    public boolean isDiscount() {
+        return page.getByTestId("cart-discount").isVisible();
+    }
 }
