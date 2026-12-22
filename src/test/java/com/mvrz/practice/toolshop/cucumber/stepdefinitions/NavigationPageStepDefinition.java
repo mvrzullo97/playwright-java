@@ -51,8 +51,8 @@ public class NavigationPageStepDefinition {
     }
 
     @When("he opens the URL {string}")
-    public void heOpensTheURL(String arg0) {
-        navigationBar.openAccountPageFromURL();
+    public void heOpensTheURL(String endUrl) {
+        navigationBar.openAccountPageFromURL(endUrl);
     }
 
     @Then("the page URL should end with {string}")

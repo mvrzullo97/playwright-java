@@ -4,7 +4,6 @@ import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.mvrz.practice.toolshop.domain.ProductSummary;
 import org.assertj.core.api.Assertions;
-import org.junit.Assert;
 
 import java.util.List;
 import java.util.Objects;
@@ -41,7 +40,7 @@ public class ProductList {
                 .map(productCard -> {
                     String productName = Objects.requireNonNull(productCard.getByTestId("product-name").textContent()).strip();
                     String productPrice = productCard.getByTestId("product-price").textContent();
-                    return new ProductSummary(productName, productPrice, null);
+                    return new ProductSummary(productName, productPrice, null, null);
                 }).toList();
 
     }

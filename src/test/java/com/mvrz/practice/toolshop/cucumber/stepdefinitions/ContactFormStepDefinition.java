@@ -10,6 +10,8 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.assertj.core.api.Assertions;
 
+import java.util.Objects;
+
 public class ContactFormStepDefinition {
 
     ContactForm contactForm;
@@ -53,5 +55,24 @@ public class ContactFormStepDefinition {
     @And("he sets the contact field {string} to {string}")
     public void heSetsTheContactFieldTo(String fieldName, String value) {
         contactForm.compileField(fieldName, value);
+    }
+
+    @And("he attaches a file that is not empty")
+    public void heAttachesAFileThatIsNotEmpty() {
+        contactForm.attachFile("not-empty.txt", "This file is not empty");
+    }
+
+    @When("he compiles the contact form without {string}")
+    public void heCompilesTheContactFormWithoutASubject(String fieldNameEmpty) {
+        if (!"First name".equals(fieldNameEmpty))
+            contactForm.setFirstName("Automation");
+        if (!"Last name".equals(fieldNameEmpty))
+            contactForm.setLastName("Tester");
+        if (!"Emails address".equals(fieldNameEmpty))
+            contactForm.setEmail("automationtester@gmail.com");
+        if (!"Subject".equals(fieldNameEmpty))
+            contactForm.setSubject("Webmaster");
+        if (!"Message *".equals(fieldNameEmpty))
+            contactForm.setMessage("A very long message to test che mandatory fields...!");
     }
 }

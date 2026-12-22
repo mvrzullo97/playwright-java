@@ -16,8 +16,6 @@ public class ProductComparison {
         this.page = page;
     }
 
-    // The comparison table is transposed: each product is a column, each attribute a row.
-    // Read each attribute row and zip the cells by column index.
     public List<ProductSummary> getProductInfoComparison() {
         Locator comparisonTable = page.getByTestId("comparison-table");
         comparisonTable.getByTestId("product-name").first().waitFor();
@@ -25,12 +23,14 @@ public class ProductComparison {
         List<String> names = comparisonTable.getByTestId("product-name").allTextContents();
         List<String> prices = comparisonTable.getByTestId("compare-price").allTextContents();
         List<String> brands = comparisonTable.getByTestId("compare-brand").allTextContents();
+        List<String> availabilities = comparisonTable.getByTestId("compare-stock").allTextContents();
 
         return IntStream.range(0, names.size())
                 .mapToObj(i -> new ProductSummary(
                         names.get(i).strip(),
                         prices.get(i).strip(),
-                        brands.get(i).strip()))
+                        brands.get(i).strip(),
+                        availabilities.get(i).strip()))
                 .toList();
     }
 

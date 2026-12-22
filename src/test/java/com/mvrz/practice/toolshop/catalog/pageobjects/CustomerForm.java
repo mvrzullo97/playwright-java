@@ -4,12 +4,14 @@ import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Response;
 import com.microsoft.playwright.assertions.PlaywrightAssertions;
+import com.microsoft.playwright.options.AriaRole;
 import org.junit.jupiter.api.Assertions;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
+import java.util.Objects;
 
 public class CustomerForm {
     private final Page page;
@@ -86,5 +88,22 @@ public class CustomerForm {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public void clearField(String fieldName) {
+        page.getByLabel(fieldName).clear();
+    }
+
+    public String getRegistrationErrorMessage() {
+        //return Objects.requireNonNull(page.getByRole(AriaRole.ALERT).textContent()).trim();
+        return Objects.requireNonNull(page.locator(".alert-danger").textContent()).trim();
+    }
+
+    public void confirmRegistration() {
+        page.getByTestId("register-submit").click();
+    }
+
+    public void compileFieldWithValue(String fieldName, String value) {
+        page.getByLabel(fieldName).fill(value);
     }
 }

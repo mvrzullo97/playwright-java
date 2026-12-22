@@ -139,4 +139,9 @@ public class ProfilePage {
     public String getAlertWrongPassword() {
         return page.getByRole(AriaRole.ALERT).textContent();
     }
+
+    public String getInvoicePrice() {
+        Locator row = page.locator("tr");
+        return row.locator("td").nth(3).textContent().trim();
+    }
 }

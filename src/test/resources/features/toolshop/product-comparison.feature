@@ -39,9 +39,10 @@ Feature: Product Comparison
     When he adds "Combination Pliers" to the comparison
     And he adds "Long Nose Pliers" to the comparison
     And he opens the comparison
-    Then the compared availability should be:
-      | Combination Pliers | In Stock     |
-      | Long Nose Pliers   | Out of Stock |
+    Then the compared products should be:
+      | Product            | Price  | Brand                |Availability|
+      | Combination Pliers | $14.15 | ForgeFlex Tools      | In Stock   |
+      | Long Nose Pliers| $14.24 | MightyCraft Hardware | Out of Stock|
 
   Scenario: remove a product from the comparison
     When he adds "Combination Pliers" to the comparison

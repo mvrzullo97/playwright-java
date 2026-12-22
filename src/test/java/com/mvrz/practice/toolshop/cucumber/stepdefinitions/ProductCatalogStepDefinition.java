@@ -30,7 +30,7 @@ public class ProductCatalogStepDefinition {
 
     @DataTableType
     public ProductSummary productSummaryRow(Map<String, String> productData) {
-        return new ProductSummary(productData.get("Product"), productData.get("Price"), productData.get("Brand"));
+        return new ProductSummary(productData.get("Product"), productData.get("Price"), productData.get("Brand"), productData.get("Availability") );
     }
 
     @DataTableType

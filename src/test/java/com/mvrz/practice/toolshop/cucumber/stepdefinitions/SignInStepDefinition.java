@@ -132,7 +132,6 @@ public class SignInStepDefinition {
     @And("submits the Registration Form")
     public void submitTheRegistrationForm() {
         customerForm.submitRegistrationForm();
-
     }
 
     @Then("the Login Page should be displayed")
@@ -154,5 +153,25 @@ public class SignInStepDefinition {
     @Then("the email field should be marked as invalid")
     public void theEmailFieldShouldBeMarkedAsInvalid() {
         assertTrue(logInForm.getInvalidMark());
+    }
+
+    @And("he clears the registration field {string}")
+    public void heClearsTheRegistrationField(String fieldName) {
+        customerForm.clearField(fieldName);
+    }
+
+    @Then("the registration error {string} should be displayed")
+    public void theRegistrationErrorShouldBeDisplayed(String expectedErrorMessage) {
+        Assertions.assertThat(customerForm.getRegistrationErrorMessage()).contains(expectedErrorMessage);
+    }
+
+    @And("confirms the registration")
+    public void confirmsTheRegistration() {
+        customerForm.confirmRegistration();
+    }
+
+    @And("he sets the registration field {string} to {string}")
+    public void heSetsTheRegistrationFieldTo(String fieldName, String value) {
+        customerForm.compileFieldWithValue(fieldName, value);
     }
 }

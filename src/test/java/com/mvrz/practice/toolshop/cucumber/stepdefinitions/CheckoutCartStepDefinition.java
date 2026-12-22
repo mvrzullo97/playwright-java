@@ -3,7 +3,6 @@ package com.mvrz.practice.toolshop.cucumber.stepdefinitions;
 import com.mvrz.practice.toolshop.catalog.pageobjects.*;
 import com.mvrz.practice.toolshop.fixtures.PlaywrightCucumberFixtures;
 import io.cucumber.java.Before;
-import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -163,5 +162,31 @@ public class CheckoutCartStepDefinition {
     @Then("the cart discount should not be displayed")
     public void theCartDiscountShouldNotBeDisplayed() {
         org.junit.jupiter.api.Assertions.assertFalse(checkoutCart.isDiscount());
+    }
+
+    @And("he fills the credit card field {string} with {string}")
+    public void heFillsTheCreditCardFieldWith(String fieldName, String value) {
+        checkoutCart.compileCreditCardForm(fieldName, value);
+    }
+
+    @Then("the payment error {string} should be displayed")
+    public void thePaymentErrorShouldBeDisplayed(String expectedErrorMessage) {
+        Assertions.assertThat(checkoutCart.getPaymentErrorMessage()).contains(expectedErrorMessage);
+    }
+
+    @And("he completes an order for {string} paying with {string}")
+    public void heCompletesAnOrderForPayingWith(String productName, String paymentMethod) {
+        navigationBar.openHomePage();
+        searchComponent.searchBy(productName);
+        productList.selectProductFromList(productName);
+        productDetails.addProductInCart();
+        navigationBar.goToCart();
+        proceedToCheckout();
+        proceedToCheckout();
+        checkoutCart.compileBillingForm("Italy", "86170", "205");
+        proceedToCheckout();
+        checkoutCart.selectPaymentMethod(paymentMethod);
+        checkoutCart.submitPaymentForm();
+        checkoutCart.clickOnConfirmButton();
     }
 }

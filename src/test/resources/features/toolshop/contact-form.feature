@@ -24,7 +24,7 @@ Feature: Contact Form
   Scenario: the subject of the contact form is mandatory
     Given a Customer is on the Home Page
     And he goes to Contact Page
-    When he compiles the contact form without a subject
+    When he compiles the contact form without "Subject"
     And he submits the contact form
     Then the error message "Subject is required" should be displayed
 

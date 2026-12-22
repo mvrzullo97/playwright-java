@@ -26,8 +26,8 @@ public class NavigationBar {
         page.getByTestId("nav-sign-in").click();
     }
 
-    public void openAccountPageFromURL() {
-        page.navigate("https://practicesoftwaretesting.com//account");
+    public void openAccountPageFromURL(String endUrl) {
+        page.navigate("https://practicesoftwaretesting.com/"+endUrl);
     }
 
     public void goToRegistrationPage() {

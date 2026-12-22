@@ -4,6 +4,7 @@ import com.mvrz.practice.toolshop.catalog.pageobjects.NavigationBar;
 import com.mvrz.practice.toolshop.catalog.pageobjects.account.ProfilePage;
 import com.mvrz.practice.toolshop.fixtures.PlaywrightCucumberFixtures;
 import io.cucumber.java.Before;
+import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -87,5 +88,10 @@ public class AccountStepDefinition {
     @And("he updates the password with a confirmation that does not match")
     public void heUpdatesThePasswordWithAConfirmationThatDoesNotMatch() {
         profilePage.updateCurrentPassword(false, true);
+    }
+
+    @Then("the invoice of the order should be displayed with total {string}")
+    public void theInvoiceOfTheOrderShouldBeDisplayedWithTotal(String expectedPrice) {
+        Assertions.assertThat(profilePage.getInvoicePrice()).isEqualTo(expectedPrice);
     }
 }

@@ -3,6 +3,9 @@ package com.mvrz.practice.toolshop.catalog.pageobjects;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
+import com.microsoft.playwright.options.FilePayload;
+
+import java.nio.charset.StandardCharsets;
 
 public class ContactForm {
 
@@ -62,4 +65,10 @@ public class ContactForm {
     public void compileField(String fieldName, String value) {
         page.getByLabel(fieldName).fill(value);
     }
+
+    public void attachFile(String fileName, String content) {
+        page.getByTestId("attachment").setInputFiles(
+                new FilePayload(fileName, "text/plain", content.getBytes(StandardCharsets.UTF_8)));
+    }
+
 }

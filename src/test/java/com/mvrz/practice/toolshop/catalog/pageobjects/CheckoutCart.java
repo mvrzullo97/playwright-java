@@ -216,4 +216,19 @@ public class CheckoutCart {
     public boolean isDiscount() {
         return page.getByTestId("cart-discount").isVisible();
     }
+
+    public void compileCreditCardForm(String fieldName, String value) {
+        page.getByTestId("payment-method").selectOption("Credit Card");
+        page.getByPlaceholder(fieldName).fill(value);
+    }
+
+    public String getPaymentErrorMessage() {
+        return  page.locator(".alert-danger")
+                .innerText()
+                .trim();
+    }
+
+    public void selectPaymentMethod(String paymentMethod) {
+        page.getByTestId("payment-method").selectOption(paymentMethod);
+    }
 }
